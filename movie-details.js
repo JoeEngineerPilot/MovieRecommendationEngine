@@ -161,3 +161,106 @@ const movieDetails = {
     description: "A cheerful insurance salesman begins to suspect that his picture-perfect hometown and everyone in it are part of a television show."
   },
 };
+
+const recommendationCatalog = [
+  {
+    id: "interstellar", title: "Interstellar",
+    poster: "gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
+    preferences: ["mentally-engaged","interstellar","dune","back-to-the-future"]
+  },
+  {
+    id: "grand-budapest", title: "The Grand Budapest Hotel",
+    poster: "eWdyYQreja6JGCzqHWXpWHDrrPo.jpg",
+    preferences: ["chill-out","hamilton","dune","knives-out"]
+  },
+  {
+    id: "parasite", title: "Parasite",
+    poster: "7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
+    preferences: ["mentally-engaged","excite","knives-out"]
+  },
+  {
+    id: "past-lives", title: "Past Lives",
+    poster: "k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",
+    preferences: ["chill-out","mentally-engaged"]
+  },
+  {
+    id: "spider-verse", title: "Spider-Man: Into the Spider-Verse",
+    poster: "iiZZdoQBEYBv6id8su7ImL0oCbD.jpg",
+    preferences: ["excite","animation","dark-knight","back-to-the-future","dune"]
+  },
+  {
+    id: "arrival", title: "Arrival",
+    poster: "x2FJsf1ElAgr63Y3PNPtJrcmpoe.jpg",
+    preferences: ["mentally-engaged","interstellar","back-to-the-future","knives-out"]
+  },
+  {
+    id: "whiplash", title: "Whiplash",
+    poster: "7fn624j5lj3xTme2SgiLCeuedmO.jpg",
+    preferences: ["excite","whiplash"]
+  },
+  {
+    id: "spirited-away", title: "Spirited Away",
+    poster: "39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
+    preferences: ["chill-out","animation","dune","fellowship"]
+  },
+  {
+    id: "knives-out", title: "Knives Out",
+    poster: "pThyQovXQrw2m0s9x82twj48Jq4.jpg",
+    preferences: ["mentally-engaged","knives-out"]
+  },
+  {
+    id: "dune", title: "Dune",
+    poster: "d5NXSklXo0qyIYkgV94XAgMIckC.jpg",
+    preferences: ["excite","hamilton","dune","back-to-the-future","dark-knight"]
+  },
+  {
+    id: "little-women", title: "Little Women",
+    poster: "yn5ihODtZ7ofn8pDYfxCmxh8AXI.jpg",
+    preferences: ["chill-out","background","hamilton"]
+  },
+  {
+    id: "inception", title: "Inception",
+    poster: "oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
+    preferences: ["mentally-engaged","excite","dune","back-to-the-future","dark-knight"]
+  },
+  {
+    id: "dark-knight", title: "The Dark Knight",
+    poster: "qJ2tW6WMUDux911r6m7haRef0WH.jpg",
+    preferences: ["excite","knives-out","dark-knight"]
+  },
+  {
+    id: "matrix", title: "The Matrix",
+    poster: "f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
+    preferences: ["mentally-engaged","excite","interstellar","dune","back-to-the-future","dark-knight"]
+  },
+  {
+    id: "hamilton", title: "Hamilton",
+    poster: "h1B7tW0t399VDjAcWJh8m87469b.jpg",
+    preferences: ["background","hamilton","whiplash"]
+  },
+  {
+    id: "star-wars", title: "Star Wars",
+    poster: "6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg",
+    preferences: ["excite","background","dune","back-to-the-future","dark-knight"]
+  },
+  {
+    id: "back-to-the-future", title: "Back to the Future",
+    poster: "fNOH9f1aA7XRTzl1sAOx9iF553Q.jpg",
+    preferences: ["chill-out","background","interstellar","back-to-the-future"]
+  },
+  {
+    id: "fellowship", title: "The Lord of the Rings: The Fellowship of the Ring",
+    poster: "6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
+    preferences: ["excite","dune","fellowship","dark-knight"]
+  },
+  {
+    id: "pulp-fiction", title: "Pulp Fiction",
+    poster: "d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg",
+    preferences: ["mentally-engaged","excite","knives-out"]
+  },
+  {
+    id: "truman-show", title: "The Truman Show",
+    poster: "vuza0WqY239yBXOadKlGwJsZJFE.jpg",
+    preferences: ["chill-out","mentally-engaged","truman-show"]
+  }
+];
