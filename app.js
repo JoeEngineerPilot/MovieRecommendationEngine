@@ -2,181 +2,264 @@ const categories = [
   {
     id: "mood",
     label: "Desired Mood",
+    prompt: "What are you in the mood for?",
     artRow: 1,
     topics: {
-      "chill-out": "I want to chill out",
-      "mentally-engaged": "Get me mentally engaged",
-      background: "Play something in background",
-      excite: "Excite me"
+      happy: "Happy & Uplifted",
+      excited: "Excited & Thrilled",
+      curious: "Curious & Thoughtful",
+      emotional: "Emotional & Moved",
+      relaxed: "Relaxed & Comforted"
     },
-    artColumns: [3, 4, 1, 2]
+    descriptions: {
+      happy: "I want to laugh and feel good",
+      excited: "I want suspense and adrenaline",
+      curious: "I want to be intellectually stimulated or amazed",
+      emotional: "I want to feel something profound or meaningful",
+      relaxed: "I want to unwind and enjoy something easygoing"
+    },
+    artColumns: [2, 0, 4, 1, 3],
+    photos: {
+      happy: "mood-family.png",
+      excited: "mood-skydiving.png",
+      curious: "mood-puzzle.png"
+    }
   },
-  { id: "interests", label: "Interests", artRow: 0, topics: {
-    hamilton: "History and politics", interstellar: "Science and Engineering",
-    whiplash: "Music and performance", "truman-show": "Media and society",
-    dune: "Imagined worlds"
+  { id: "interests", label: "Interests", prompt: "What interests you?", artRow: 0, topics: {
+    hamilton: "History & Politics", interstellar: "Science & Engineering",
+    whiplash: "Music & Performing Arts", "truman-show": "Media & Society",
+    dune: "Imagined Worlds",
+    relationships: "Relationships & Family",
+    justice: "Crime & Justice",
+    sports: "Sports & Competition",
+    nature: "Nature & Exploration",
+    ambition: "Work & Ambition"
   } },
-  { id: "genres", label: "Genres", artRow: 2, topics: {
+  { id: "genres", label: "Genres", prompt: "What genres do you like?", artRow: 2, topics: {
     animation: "Animation", "knives-out": "Mystery", "dark-knight": "Action",
-    "back-to-the-future": "Science fiction", fellowship: "Fantasy"
+    "back-to-the-future": "Science Fiction", fellowship: "Fantasy",
+    comedy: "Comedy", drama: "Drama", romance: "Romance",
+    documentary: "Documentary", horror: "Horror"
   } }
 ];
 const deck = [].concat(...categories.map(category =>
   Object.keys(category.topics).map((id, index) => ({
-    id, topic: category.topics[id], category: category.id,
+    id, topic: category.topics[id], category: category.id, prompt: category.prompt,
+    description: category.descriptions ? category.descriptions[id] : "",
+    photo: category.photos ? category.photos[id] : undefined,
     row: category.artRow, column: category.artColumns ? category.artColumns[index] : index
   }))
 ));
 
-function createArtwork({ id, row, column }) {
-  const art = document.createElement("div");
+function createArtwork({ id, row, column, photo }) {
+  if (photo) {
+    const image = document.createElement("img");
+    image.className = "theme-art mood-photo";
+    image.src = photo;
+    image.alt = "";
+    image.draggable = false;
+    return image;
+  }
+  const art = document.createElement("span");
   art.className = "theme-art";
+  const extraAtlas = column >= 5;
+  if (extraAtlas) art.classList.add(row === 0 ? "interest-art" : "genre-art");
   art.classList.toggle("animation-art", id === "animation");
   art.setAttribute("aria-hidden", "true");
-  art.style.setProperty("--art-x", (column * 25) + "%");
+  art.style.setProperty("--art-x", ((extraAtlas ? column - 5 : column) * 25) + "%");
   art.style.setProperty("--art-y", (row * 50) + "%");
   return art;
 }
 
 const byId = id => document.getElementById(id);
-const stage = byId("deck-stage");
-const topic = byId("card-topic");
-const deckActions = document.querySelector(".deck-actions");
-const passButton = byId("pass");
-const likeButton = byId("like");
-const ratingScreen = byId("rating-screen");
+const welcomeScreen = byId("welcome-screen");
+const selectionScreen = byId("selection-screen");
+const selectionHeading = byId("selection-heading");
+const selectionOptions = byId("selection-options");
+const selectionContinue = byId("continue-selection");
+const selectionBack = byId("back-selection");
 const calculatingScreen = byId("calculating-screen");
 const recommendationScreen = byId("recommendation-screen");
 const recommendationActions = byId("recommendation-actions");
 const recommendationStage = byId("recommendation-stage");
 const recommendationCard = byId("recommendation-card");
-const answers = new Map();
+const recommendationLayers = byId("recommendation-layers");
+const recommendationLimit = 15;
+const cardStep = 3;
+const selections = { mood: new Set(), interests: new Set(), genres: new Set() };
 const movieReactions = new Map();
 let recommendedMovies = [];
-const indicators = categories.map(({ id, label, topics }) => {
-  const section = document.createElement("div");
-  const title = document.createElement("span");
-  const meter = document.createElement("div");
-  const ids = Object.keys(topics);
-  const stripes = ids.map(() => document.createElement("span"));
-  section.dataset.category = id;
-  title.className = "progress-label";
-  title.textContent = label;
-  meter.className = "progress-stripes";
-  meter.setAttribute("role", "progressbar");
-  meter.setAttribute("aria-label", label);
-  meter.setAttribute("aria-valuemin", "0");
-  meter.setAttribute("aria-valuemax", String(ids.length));
-  stripes.forEach(stripe => meter.appendChild(stripe));
-  section.appendChild(title);
-  section.appendChild(meter);
-  byId("category-progress").appendChild(section);
-  return { section, meter, stripes, ids };
-});
-let activeCard;
 let drag;
 let flight;
 
 function fitViewport() {
   const viewport = window.visualViewport;
-  const width = Math.floor(viewport && viewport.scale === 1 ? viewport.width : window.innerWidth);
-  const height = Math.floor(viewport && viewport.scale === 1 ? viewport.height : window.innerHeight);
+  const width = window.innerWidth;
+  const height = Math.floor(viewport && viewport.scale === 1
+    ? Math.min(viewport.height, window.innerHeight) : window.innerHeight);
   const style = document.documentElement.style;
   style.setProperty("--viewport-height", height + "px");
   document.documentElement.classList.toggle("compact", height < 420);
 
-  if (!ratingScreen.hidden) {
-    const available = ratingScreen.clientHeight - topic.offsetHeight -
-      byId("category-progress").offsetHeight - deckActions.offsetHeight - 49;
-    const cardHeight = Math.max(1, Math.min(650, available, Math.floor(width * 1.25 - 5)));
-    style.setProperty("--card-height", cardHeight + "px");
-    style.setProperty("--card-width", Math.max(1, Math.min(width - 4, cardHeight)) + "px");
-  }
   if (!recommendationScreen.hidden) {
-    const cardHeight = Math.min(recommendationStage.clientHeight, Math.floor(recommendationStage.clientWidth * 1.5));
+    const spread = cardStep * (recommendedMovies.length - 1);
+    const centeredWidth = Math.max(0, recommendationStage.clientWidth - 2 * spread);
+    const cardHeight = Math.max(0, Math.min(
+      recommendationStage.clientHeight - spread,
+      Math.floor(centeredWidth * 1.5)
+    ));
+    style.setProperty("--stack-spread", spread + "px");
     style.setProperty("--poster-height", cardHeight + "px");
-    style.setProperty("--poster-width", Math.floor(cardHeight * 2 / 3) + "px");
+    const portraitWidth = Math.floor(cardHeight * 2 / 3);
+    const cardWidth = height < 420 && width > height
+      ? Math.min(centeredWidth, Math.max(290, portraitWidth))
+      : portraitWidth;
+    style.setProperty("--poster-width", Math.max(0, cardWidth) + "px");
   }
-  const watchlist = byId("watchlist-grid");
-  const columns = width >= 540 || width > height ? 5 : 3;
+  const lists = ["watchlist", "loved-list"];
+  const total = lists.reduce((count, list) => count + byId(list + "-grid").children.length, 0);
+  const columns = width >= 540 || width > height ? 5 : total > 12 ? 4 : 3;
   style.setProperty("--watchlist-columns", columns);
-  style.setProperty("--watchlist-rows", Math.max(1, Math.ceil(watchlist.children.length / columns)));
+  lists.forEach(list => {
+    const grid = byId(list + "-grid");
+    const rows = Math.ceil(grid.children.length / columns);
+    byId(list + "-group").style.flexGrow = rows;
+    grid.style.setProperty("--watchlist-rows", Math.max(1, rows));
+  });
 }
 
-function render() {
-  const remainingCards = deck.filter(({ id }) => !answers.has(id));
-  activeCard = remainingCards[0];
-  topic.hidden = !activeCard;
-  topic.textContent = activeCard ? activeCard.topic : "";
-  for (const { section, meter, stripes, ids } of indicators) {
-    const count = ids.filter(id => answers.has(id)).length;
-    section.setAttribute("aria-current", String(Boolean(activeCard && section.dataset.category === activeCard.category)));
-    meter.setAttribute("aria-valuenow", String(count));
-    stripes.forEach((stripe, index) => stripe.classList.toggle("filled", index < count));
+function createPreferenceCard(preference) {
+  const card = document.createElement("button");
+  const caption = document.createElement("span");
+  const title = document.createElement("strong");
+  card.className = "selection-option";
+  caption.className = "card-caption";
+  title.className = "card-topic";
+  title.textContent = preference.topic;
+  caption.appendChild(title);
+  title.id = "option-title-" + preference.id;
+  card.setAttribute("aria-labelledby", title.id);
+  if (preference.description) {
+    const description = document.createElement("small");
+    description.className = "card-description";
+    description.textContent = preference.description;
+    caption.appendChild(description);
+    description.id = "option-description-" + preference.id;
+    card.setAttribute("aria-describedby", description.id);
   }
-  stage.textContent = "";
-  if (activeCard) {
-    const card = document.createElement("article");
-    card.className = "swipe-card";
-    card.setAttribute("aria-labelledby", "card-topic");
-    card.appendChild(createArtwork(activeCard));
-    stage.appendChild(card);
-
-    const next = remainingCards[1];
-    if (next) {
-      const preview = createArtwork(next);
-      preview.classList.add("next-art");
-      stage.appendChild(preview);
-    }
-  }
-  passButton.disabled = !activeCard;
-  likeButton.disabled = !activeCard;
-  fitViewport();
+  card.appendChild(createArtwork(preference));
+  card.appendChild(caption);
+  return card;
 }
 
-function rankedMovies() {
-  const score = movie => movie.preferences.reduce((total, preference) =>
-    total + (answers.get(preference) === "like" ? 1 : answers.get(preference) === "pass" ? -1 : 0), 0
-  );
+function rankedMovies(today = new Date()) {
+  const cutoff = new Date(today.getTime());
+  const day = cutoff.getDate();
+  cutoff.setFullYear(cutoff.getFullYear() - 1);
+  if (cutoff.getDate() !== day) cutoff.setDate(0);
+  const dateKey = date => date.getFullYear() + "-" +
+    ("0" + (date.getMonth() + 1)).slice(-2) + "-" + ("0" + date.getDate()).slice(-2);
+  const earliest = dateKey(cutoff);
+  const latest = dateKey(today);
+  const preferenceGroups = categories.map(category => Array.from(selections[category.id]));
   return recommendationCatalog
-    .map((movie, order) => Object.assign({}, movie, { score: score(movie), details: movieDetails[movie.id], order }))
-    .sort((first, second) => second.score - first.score || second.details.rt - first.details.rt || first.order - second.order)
-    .slice(0, 10);
+    .map((movie, order) => ({
+      id: movie.id,
+      title: movie.title,
+      poster: movie.poster,
+      preferences: movie.preferences,
+      details: movieDetails[movie.id],
+      imdbRating: Number(movieDetails[movie.id].imdb),
+      order
+    }))
+    .filter(movie => {
+      const { atHomeProviders, streamingDate, imdb, rt } = movie.details;
+      const meetsImdbRating = imdb === null || (Number.isFinite(movie.imdbRating) && movie.imdbRating >= 6);
+      const hasOtherProvider = atHomeProviders.some(provider => provider !== "Fandango at Home");
+      return meetsImdbRating && Number.isFinite(rt) && rt >= 50 && hasOtherProvider &&
+        streamingDate >= earliest && streamingDate <= latest;
+    })
+    .map(movie => {
+      let matchedGroups = 0;
+      let coverage = 0;
+      preferenceGroups.forEach(group => {
+        const matches = group.filter(preference => movie.preferences.includes(preference)).length;
+        if (matches > 0) {
+          matchedGroups += 1;
+          coverage += matches / group.length;
+        }
+      });
+      return Object.assign(movie, { matchedGroups, coverage });
+    })
+    .sort((first, second) => second.matchedGroups - first.matchedGroups ||
+      second.coverage - first.coverage || second.imdbRating - first.imdbRating ||
+      second.details.rt - first.details.rt || first.order - second.order)
+    .slice(0, recommendationLimit);
+}
+
+function renderRecommendationCaption(prefix, details) {
+  const imdb = details.imdb === null ? "Not rated yet" : details.imdb + "/10";
+  const critics = Number.isFinite(details.rt) ? details.rt + "%" : "Unavailable";
+  byId(prefix + "-description").textContent = details.description;
+  byId(prefix + "-director").textContent = "Directed by " + details.director;
+  byId(prefix + "-ratings").textContent = "IMDb " + imdb + " · Rotten Tomatoes " + critics;
+  byId(prefix + "-streaming").textContent = details.atHome;
 }
 
 function renderRecommendation() {
   const index = movieReactions.size;
   const movie = recommendedMovies[index];
   if (!movie) {
-    showWatchlist();
+    showMovieLists();
     return;
   }
-  byId("recommendation-position").textContent = `${index + 1} of ${recommendedMovies.length}`;
+  byId("recommendation-position").textContent = `${recommendedMovies.length - index} movies left, including this one.`;
   byId("recommendation-title").textContent = `${movie.title} (${movie.details.year})`;
+  renderRecommendationCaption("recommendation", movie.details);
   byId("recommendation-poster").src = "posters/" + movie.poster;
   const next = recommendedMovies[index + 1];
   const preview = byId("recommendation-preview");
   preview.hidden = !next;
-  if (next) preview.src = "posters/" + next.poster;
+  if (next) {
+    renderRecommendationCaption("recommendation-preview", next.details);
+    byId("recommendation-preview-poster").src = "posters/" + next.poster;
+    preview.style.setProperty("--layer-offset", cardStep + "px");
+  }
+
+  recommendationLayers.textContent = "";
+  for (let depth = recommendedMovies.length - index - 1; depth >= 2; depth -= 1) {
+    const layer = document.createElement("div");
+    layer.className = "recommendation-layer";
+    layer.style.setProperty("--layer-offset", depth * cardStep + "px");
+    recommendationLayers.appendChild(layer);
+  }
 }
 
-function showWatchlist() {
-  const saved = recommendedMovies.filter(movie => movieReactions.get(movie.id) === "watchlist");
-  const tiles = saved.map(movie => {
+function renderMovieList(list, reaction) {
+  const movies = recommendedMovies.filter(movie => movieReactions.get(movie.id) === reaction);
+  const grid = byId(list + "-grid");
+  grid.textContent = "";
+  movies.forEach(movie => {
     const tile = document.createElement("li");
+    const artwork = document.createElement("div");
     const image = document.createElement("img");
     const title = document.createElement("h3");
+    artwork.className = "list-poster";
     image.src = "posters/" + movie.poster;
     image.alt = "";
     title.textContent = movie.title;
-    tile.appendChild(image);
+    artwork.appendChild(image);
+    tile.appendChild(artwork);
     tile.appendChild(title);
-    return tile;
+    grid.appendChild(tile);
   });
-  const grid = byId("watchlist-grid");
-  grid.textContent = "";
-  tiles.forEach(tile => grid.appendChild(tile));
-  byId("watchlist-empty").hidden = saved.length > 0;
+  grid.hidden = movies.length === 0;
+  byId(list + "-empty").hidden = movies.length > 0;
+}
+
+function showMovieLists() {
+  renderMovieList("watchlist", "watchlist");
+  renderMovieList("loved-list", "like");
   recommendationScreen.hidden = true;
   byId("watchlist-screen").hidden = false;
   fitViewport();
@@ -188,24 +271,26 @@ function showRecommendations() {
   recommendedMovies = rankedMovies();
   movieReactions.clear();
   calculatingScreen.hidden = true;
+  const empty = byId("recommendation-empty");
+  empty.hidden = recommendedMovies.length !== 0;
+  if (!empty.hidden) {
+    empty.focus();
+    return;
+  }
   recommendationScreen.hidden = false;
   renderRecommendation();
   fitViewport();
   window.scrollTo(0, 0);
-  byId("recommendation-title").focus();
+  recommendationCard.focus();
 }
 
 function calculateRecommendations() {
-  ratingScreen.hidden = true;
+  selectionScreen.hidden = true;
   const message = byId("calculating-message");
-  message.textContent = `All ${deck.length} cards rated, calculating recommended shows...`;
+  message.textContent = "Calculating recommended movies...";
   calculatingScreen.hidden = false;
   message.focus();
   setTimeout(showRecommendations, 2000);
-}
-
-function announce(message) {
-  byId("announcement").textContent = message + (activeCard ? " " + activeCard.topic + " is ready to swipe." : " No cards left.");
 }
 
 function gestureChoice(x, y, allowDown) {
@@ -217,20 +302,9 @@ function gestureChoice(x, y, allowDown) {
 function positionCard(card, actions, x, y, choice) {
   card.style.transform = choice === "watchlist"
     ? `translateY(${y}px)`
-    : choice ? `translateX(${x}px) rotate(${x / 17}deg)` : "";
+    : choice ? `translateX(${x}px) rotate(${x / 17}deg)`
+      : y ? `translateY(${Math.max(-16, Math.min(16, y / 4))}px)` : "";
   actions.dataset.gesture = choice;
-}
-
-function react(choice) {
-  if (!activeCard || flight || drag) return;
-  const preference = activeCard;
-  const card = stage.firstElementChild;
-  answers.set(preference.id, choice);
-  animateReaction(card, deckActions, choice, () => {
-    render();
-    if (activeCard) announce(`${choice === "like" ? "Liked" : "Passed on"} ${preference.topic}.`);
-    else calculateRecommendations();
-  });
 }
 
 function reactToRecommendation(choice) {
@@ -241,6 +315,7 @@ function reactToRecommendation(choice) {
 }
 
 function animateReaction(card, actions, choice, advance) {
+  card.classList.remove("returning");
   if (typeof card.animate !== "function" || matchMedia("(prefers-reduced-motion: reduce)").matches) {
     positionCard(card, actions, 0, 0, "");
     advance();
@@ -263,11 +338,12 @@ function animateReaction(card, actions, choice, advance) {
   };
 }
 
-function enableSwipes(container, actions, commit, allowDown = false) {
+function enableSwipes(container, actions, commit) {
   function start(target, point, pointerId) {
     const card = target.closest(".swipe-card");
     if (!card || flight || drag) return;
     drag = { card, pointerId, x: point.clientX, y: point.clientY };
+    card.classList.remove("returning");
     card.classList.add("dragging");
     return card;
   }
@@ -276,7 +352,7 @@ function enableSwipes(container, actions, commit, allowDown = false) {
     if (!drag || drag.pointerId !== pointerId) return;
     const x = point.clientX - drag.x;
     const y = point.clientY - drag.y;
-    positionCard(drag.card, actions, x, y, gestureChoice(x, y, allowDown));
+    positionCard(drag.card, actions, x, y, gestureChoice(x, y, true));
   }
 
   function end(point, pointerId, released) {
@@ -286,12 +362,13 @@ function enableSwipes(container, actions, commit, allowDown = false) {
     card.classList.remove("dragging");
     const deltaX = point.clientX - x;
     const deltaY = point.clientY - y;
-    const choice = gestureChoice(deltaX, deltaY, allowDown);
+    const choice = gestureChoice(deltaX, deltaY, true);
     const distance = choice === "watchlist" ? deltaY : Math.abs(deltaX);
     const threshold = Math.min(90, card.offsetWidth * .27);
     if (released && choice && distance >= threshold) {
       commit(choice);
     } else {
+      card.classList.add("returning");
       positionCard(card, actions, 0, 0, "");
     }
   }
@@ -327,22 +404,73 @@ function enableSwipes(container, actions, commit, allowDown = false) {
   }
 }
 
-enableSwipes(stage, deckActions, react);
-enableSwipes(recommendationStage, recommendationActions, reactToRecommendation, true);
-passButton.addEventListener("click", () => react("pass"));
-likeButton.addEventListener("click", () => react("like"));
+const startButton = byId("get-started");
+startButton.addEventListener("click", () => {
+  if (welcomeScreen.hidden || startButton.disabled) return;
+  startButton.disabled = true;
+  startButton.classList.add("starting");
+  function startRating() {
+    welcomeScreen.hidden = true;
+    showSelection("mood");
+  }
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) startRating();
+  else setTimeout(startRating, 240);
+});
+let selectionCards = [];
+
+function showSelection(categoryId) {
+  selectionCards = deck.filter(card => card.category === categoryId);
+  selectionScreen.dataset.category = categoryId;
+  const selectedPreferences = selections[categoryId];
+  selectionContinue.disabled = selectedPreferences.size === 0;
+  selectionBack.hidden = categoryId === "mood";
+  selectionHeading.textContent = selectionCards[0].prompt;
+  selectionOptions.textContent = "";
+  selectionCards.forEach(preference => {
+    const button = createPreferenceCard(preference);
+    button.type = "button";
+    button.setAttribute("aria-pressed", String(selectedPreferences.has(preference.id)));
+    button.addEventListener("click", () => {
+      if (selectedPreferences.has(preference.id)) selectedPreferences.delete(preference.id);
+      else selectedPreferences.add(preference.id);
+      button.setAttribute("aria-pressed", String(selectedPreferences.has(preference.id)));
+      selectionContinue.disabled = selectedPreferences.size === 0;
+    });
+    selectionOptions.appendChild(button);
+  });
+  selectionScreen.hidden = false;
+  selectionHeading.focus();
+}
+
+selectionBack.addEventListener("click", () => {
+  if (!selectionScreen.hidden && !selectionBack.hidden) showSelection(selectionCards[0].category === "genres" ? "interests" : "mood");
+});
+selectionContinue.addEventListener("click", () => {
+  if (selectionScreen.hidden || !selectionCards.length) return;
+  const selectedPreferences = selections[selectionCards[0].category];
+  if (!selectedPreferences.size) return;
+  if (selectionCards[0].category === "mood") {
+    showSelection("interests");
+    return;
+  }
+  if (selectionCards[0].category === "interests") {
+    showSelection("genres");
+    return;
+  }
+  calculateRecommendations();
+});
+enableSwipes(recommendationStage, recommendationActions, reactToRecommendation);
 recommendationActions.addEventListener("click", event => {
   const button = event.target.closest("[data-reaction]");
   if (button) reactToRecommendation(button.dataset.reaction);
 });
 document.addEventListener("keydown", event => {
-  if ((!activeCard && recommendationScreen.hidden) || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+  if (recommendationScreen.hidden || event.repeat || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
   event.preventDefault();
   const choice = event.key === "ArrowRight" ? "like" : "pass";
-  if (recommendationScreen.hidden) react(choice);
-  else reactToRecommendation(choice);
+  reactToRecommendation(choice);
 });
-render();
+fitViewport();
 window.addEventListener("resize", fitViewport);
 window.addEventListener("orientationchange", fitViewport);
 if (window.visualViewport) window.visualViewport.addEventListener("resize", fitViewport);

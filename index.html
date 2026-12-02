@@ -14,35 +14,48 @@
     <header class="screen-header">
       <h1>Bill and Joe's App</h1>
     </header>
-    <section id="rating-screen" class="discovery" aria-label="Show deck">
-      <div class="deck">
-        <h2 id="card-topic" class="card-topic" tabindex="-1" hidden></h2>
-        <div id="deck-stage" class="deck-stage"></div>
-        <aside id="category-progress" class="category-progress" aria-label="Category progress"></aside>
-        <div class="deck-actions" aria-label="Movie reactions">
-          <button id="pass" class="reaction pass" aria-keyshortcuts="ArrowLeft">
-            <span aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-              <path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
-            </svg></span>
-            No
-          </button>
-          <button id="like" class="reaction like" aria-keyshortcuts="ArrowRight"><span aria-hidden="true">♥</span>Yes</button>
-        </div>
-        <div id="announcement" class="sr-only" role="status"></div>
+    <section id="welcome-screen" class="welcome-screen" aria-labelledby="welcome-message">
+      <h2 id="welcome-message">Find new movies and shows to watch at home...</h2>
+      <button id="get-started" type="button">Get Started</button>
+    </section>
+    <section id="selection-screen" class="selection-screen" aria-labelledby="selection-heading" hidden>
+      <h2 id="selection-heading" class="category-prompt" tabindex="-1"></h2>
+      <div id="selection-options" class="selection-options" role="group" aria-labelledby="selection-heading"></div>
+      <div class="selection-actions">
+        <button id="back-selection" type="button" hidden aria-label="Back"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 12H5m7 7-7-7 7-7"/></svg></button>
+        <button id="continue-selection" type="button" disabled aria-label="Next"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M5 12h14m-7-7 7 7-7 7"/></svg></button>
       </div>
     </section>
     <section id="calculating-screen" class="calculating-screen" aria-labelledby="calculating-message" hidden>
       <h2 id="calculating-message" tabindex="-1"></h2>
     </section>
+    <p id="recommendation-empty" class="calculating-screen" tabindex="-1" hidden>No eligible movies were released to streaming in the past year.</p>
     <section id="recommendation-screen" class="recommendation-screen" aria-label="Recommendations" hidden>
       <div class="deck recommendation-deck">
         <p id="recommendation-position" class="sr-only" role="status"></p>
         <div id="recommendation-stage" class="recommendation-stage">
-          <img id="recommendation-preview" alt="" hidden>
-          <article id="recommendation-card" class="swipe-card recommendation-card" aria-labelledby="recommendation-title">
-            <img id="recommendation-poster" alt="" draggable="false">
-            <h2 id="recommendation-title" tabindex="-1"></h2>
-          </article>
+          <div class="recommendation-stack">
+            <div id="recommendation-layers" aria-hidden="true"></div>
+            <div id="recommendation-preview" class="recommendation-layer" aria-hidden="true" hidden>
+              <img id="recommendation-preview-poster" alt="" draggable="false">
+              <div class="recommendation-caption">
+                <p id="recommendation-preview-description"></p>
+                <p id="recommendation-preview-director" class="recommendation-facts"></p>
+                <p id="recommendation-preview-ratings" class="recommendation-facts"></p>
+                <p id="recommendation-preview-streaming" class="recommendation-facts"></p>
+              </div>
+            </div>
+            <article id="recommendation-card" class="swipe-card recommendation-card" tabindex="-1" aria-labelledby="recommendation-title" aria-describedby="recommendation-description recommendation-director recommendation-ratings recommendation-streaming">
+              <img id="recommendation-poster" alt="" draggable="false">
+              <h2 id="recommendation-title"></h2>
+              <div class="recommendation-caption">
+                <p id="recommendation-description"></p>
+                <p id="recommendation-director" class="recommendation-facts"></p>
+                <p id="recommendation-ratings" class="recommendation-facts"></p>
+                <p id="recommendation-streaming" class="recommendation-facts"></p>
+              </div>
+            </article>
+          </div>
         </div>
         <div id="recommendation-actions" class="deck-actions" aria-label="Recommendation reactions">
           <button type="button" class="reaction pass" data-reaction="pass" aria-keyshortcuts="ArrowLeft">
@@ -61,10 +74,17 @@
         </div>
       </div>
     </section>
-    <section id="watchlist-screen" class="watchlist-screen" aria-labelledby="watchlist-heading" hidden>
-      <h2 id="watchlist-heading" tabindex="-1">Your Watchlist</h2>
-      <p id="watchlist-empty" hidden>No movies added to your watchlist.</p>
-      <ul id="watchlist-grid" class="watchlist-grid"></ul>
+    <section id="watchlist-screen" class="watchlist-screen" aria-label="Your movie lists" hidden>
+      <section id="watchlist-group" class="movie-list" aria-labelledby="watchlist-heading">
+        <h2 id="watchlist-heading" tabindex="-1">Your Watchlist</h2>
+        <p id="watchlist-empty" hidden>No movies added to your watchlist.</p>
+        <ul id="watchlist-grid" class="watchlist-grid" hidden></ul>
+      </section>
+      <section id="loved-list-group" class="movie-list" aria-labelledby="loved-list-heading">
+        <h2 id="loved-list-heading">Loved It</h2>
+        <p id="loved-list-empty" hidden>No movies marked Loved It.</p>
+        <ul id="loved-list-grid" class="watchlist-grid" hidden></ul>
+      </section>
     </section>
   </main>
 </body>

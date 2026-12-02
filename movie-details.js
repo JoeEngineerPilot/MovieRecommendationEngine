@@ -1,266 +1,671 @@
-// Ratings recorded from IMDb and Rotten Tomatoes on November 18, 2026.
+// Ratings and U.S. at-home availability snapshot, December 2, 2026.
+// Streaming release dates are sourced from Rotten Tomatoes. Use null for an IMDb title with no rating yet.
+// Availability sources: Rotten Tomatoes Where to Watch, JustWatch US, and Fandango at Home.
 const movieDetails = {
-  "interstellar": {
-    year: 2014,
-    director: "Christopher Nolan",
-    cast: ["Matthew McConaughey","Anne Hathaway","Jessica Chastain"],
-    imdbId: "tt0816692", imdb: "8.7",
-    rtSlug: "interstellar_2014", rt: 73,
-    description: "With Earth failing, a former pilot joins a mission through a wormhole to find a new home for humanity."
+  "28-years-later-the-bone-temple": {
+    "year": 2026,
+    "releaseDate": "2026-01-16",
+    "director": "Nia DaCosta",
+    "imdbId": "tt32141377",
+    "imdb": "7.2",
+    "rtSlug": "28_years_later_the_bone_temple",
+    "rt": 91,
+    "description": "In a devastated Britain, a doctor’s work with the infected takes an unexpected turn as a young survivor falls in with a violent cult.",
+    "atHome": "Netflix (subscription)",
+    "streamingDate": "2026-02-17",
+    "atHomeProviders": [
+      "Netflix"
+    ]
   },
-  "grand-budapest": {
-    year: 2014,
-    director: "Wes Anderson",
-    cast: ["Ralph Fiennes","Tony Revolori","Saoirse Ronan"],
-    imdbId: "tt2278388", imdb: "8.1",
-    rtSlug: "the_grand_budapest_hotel", rt: 92,
-    description: "A hotel concierge and his young protégé become entangled in a stolen painting, a contested inheritance, and a murder investigation."
+  "backrooms": {
+    "year": 2026,
+    "releaseDate": "2026-05-29",
+    "director": "Kane Parsons",
+    "imdbId": "tt26657236",
+    "imdb": "6.7",
+    "rtSlug": "backrooms",
+    "rt": 85,
+    "description": "An ordinary furniture showroom hides an opening into a labyrinth of uncanny rooms.",
+    "atHome": "HBO Max (subscription)",
+    "streamingDate": "2026-07-14",
+    "atHomeProviders": [
+      "HBO Max"
+    ]
   },
-  "parasite": {
-    year: 2019,
-    director: "Bong Joon Ho",
-    cast: ["Song Kang-ho","Lee Sun-kyun","Cho Yeo-jeong"],
-    imdbId: "tt6751668", imdb: "8.5",
-    rtSlug: "parasite_2019", rt: 99,
-    description: "A struggling family schemes its way into working for a wealthy household, setting off a chain of discoveries neither family can control."
+  "cold-storage-2026": {
+    "year": 2026,
+    "releaseDate": "2026-02-13",
+    "director": "Jonny Campbell",
+    "imdbId": "tt8879928",
+    "imdb": "6.0",
+    "rtSlug": "cold_storage_2026",
+    "rt": 80,
+    "description": "Two storage facility employees face a rapidly spreading fungus that escapes from an old military site beneath their workplace.",
+    "atHome": "Rent or buy on Fandango at Home",
+    "streamingDate": "2026-03-06",
+    "atHomeProviders": [
+      "Fandango at Home"
+    ]
   },
-  "past-lives": {
-    year: 2023,
-    director: "Celine Song",
-    cast: ["Greta Lee","Teo Yoo","John Magaro"],
-    imdbId: "tt13238346", imdb: "7.8",
-    rtSlug: "past_lives", rt: 95,
-    description: "Childhood friends from Seoul reunite in New York and reckon with the choices that led them to different lives."
+  "disclosure-day": {
+    "year": 2026,
+    "releaseDate": "2026-06-12",
+    "director": "Steven Spielberg",
+    "imdbId": "tt15047880",
+    "imdb": "6.4",
+    "rtSlug": "disclosure_day",
+    "rt": 79,
+    "description": "A meteorologist and a whistleblower are drawn into an attempt to reveal evidence of extraterrestrial life.",
+    "atHome": "Peacock (subscription)",
+    "streamingDate": "2026-07-21",
+    "atHomeProviders": [
+      "Peacock"
+    ]
   },
-  "spider-verse": {
-    year: 2018,
-    director: "Bob Persichetti, Peter Ramsey, Rodney Rothman",
-    cast: ["Shameik Moore","Jake Johnson","Hailee Steinfeld"],
-    imdbId: "tt4633694", imdb: "8.4",
-    rtSlug: "spider_man_into_the_spider_verse", rt: 97,
-    description: "Brooklyn teenager Miles Morales discovers his powers and joins Spider-People from other dimensions to save his city."
+  "finding-emily": {
+    "year": 2026,
+    "releaseDate": "2026-08-28",
+    "director": "Alicia MacDonald",
+    "imdbId": "tt32499466",
+    "imdb": "6.9",
+    "rtSlug": "finding_emily",
+    "rt": 90,
+    "description": "A musician looking for a woman whose number he copied wrong enlists a psychology student and sets off a campus-wide search.",
+    "atHome": "Peacock (subscription)",
+    "streamingDate": "2026-09-15",
+    "atHomeProviders": [
+      "Peacock"
+    ]
   },
-  "arrival": {
-    year: 2016,
-    director: "Denis Villeneuve",
-    cast: ["Amy Adams","Jeremy Renner","Forest Whitaker"],
-    imdbId: "tt2543164", imdb: "7.9",
-    rtSlug: "arrival_2016", rt: 94,
-    description: "A linguist tries to communicate with mysterious visitors before rising tensions turn first contact into a global conflict."
+  "forgotten-island": {
+    "year": 2026,
+    "releaseDate": "2026-06-24",
+    "director": "Joel Crawford, Januel P. Mercado",
+    "imdbId": "tt36583977",
+    "imdb": "7.4",
+    "rtSlug": "forgotten_island",
+    "rt": 93,
+    "description": "Two friends stumble into a realm of Filipino folklore and risk losing their memories of one another.",
+    "atHome": "Rent or buy on Prime Video",
+    "streamingDate": "2026-10-27",
+    "atHomeProviders": [
+      "Prime Video"
+    ]
   },
-  "whiplash": {
-    year: 2014,
-    director: "Damien Chazelle",
-    cast: ["Miles Teller","J.K. Simmons","Paul Reiser"],
-    imdbId: "tt2582802", imdb: "8.5",
-    rtSlug: "whiplash_2014", rt: 94,
-    description: "An ambitious jazz drummer pushes himself to the breaking point under a brilliant, ruthless instructor."
+  "hoppers": {
+    "year": 2026,
+    "releaseDate": "2026-03-06",
+    "director": "Daniel Chong",
+    "imdbId": "tt26443616",
+    "imdb": "7.2",
+    "rtSlug": "hoppers",
+    "rt": 94,
+    "description": "An animal lover enters the world of local wildlife through a robotic beaver and discovers an unexpected community.",
+    "atHome": "Disney+ (subscription)",
+    "streamingDate": "2026-04-28",
+    "atHomeProviders": [
+      "Disney+"
+    ]
   },
-  "spirited-away": {
-    year: 2001,
-    director: "Hayao Miyazaki",
-    cast: ["Rumi Hiiragi","Miyu Irino","Mari Natsuki"],
-    imdbId: "tt0245429", imdb: "8.6",
-    rtSlug: "spirited_away", rt: 96,
-    description: "A young girl takes a job at a bathhouse for spirits while searching for a way to free her transformed parents."
+  "making-marie-antoinette": {
+    "year": 2026,
+    "releaseDate": "2026-09-05",
+    "director": "Eleanor Coppola",
+    "imdbId": "tt43656794",
+    "imdb": "7.1",
+    "rtSlug": "making_marie_antoinette",
+    "rt": 100,
+    "description": "Eleanor Coppola documents the work behind Sofia Coppola’s period film, tracing how a lavish production comes together.",
+    "atHome": "MUBI (subscription)",
+    "streamingDate": "2026-11-06",
+    "atHomeProviders": [
+      "MUBI"
+    ]
   },
-  "knives-out": {
-    year: 2019,
-    director: "Rian Johnson",
-    cast: ["Daniel Craig","Ana de Armas","Chris Evans"],
-    imdbId: "tt8946378", imdb: "7.9",
-    rtSlug: "knives_out", rt: 97,
-    description: "A private detective investigates a mystery writer’s death and finds a family full of motives and competing stories."
+  "mercy-2026": {
+    "year": 2026,
+    "releaseDate": "2026-01-23",
+    "director": "Timur Bekmambetov",
+    "imdbId": "tt31050594",
+    "imdb": "6.2",
+    "rtSlug": "mercy_2026",
+    "rt": 24,
+    "description": "A detective accused of murdering his wife has to prove his innocence before an AI judge runs out the clock.",
+    "atHome": "Prime Video (subscription)",
+    "streamingDate": "2026-02-17",
+    "atHomeProviders": [
+      "Prime Video"
+    ]
   },
-  "dune": {
-    year: 2021,
-    director: "Denis Villeneuve",
-    cast: ["Timothée Chalamet","Rebecca Ferguson","Oscar Isaac"],
-    imdbId: "tt1160419", imdb: "8.0",
-    rtSlug: "dune_2021", rt: 83,
-    description: "A young heir travels to a desert planet at the center of an empire’s struggle over its most valuable resource."
+  "michael": {
+    "year": 2026,
+    "releaseDate": "2026-04-24",
+    "director": "Antoine Fuqua",
+    "imdbId": "tt11378946",
+    "imdb": "7.3",
+    "rtSlug": "michael",
+    "rt": 38,
+    "description": "Michael Jackson rises from performing with his brothers to becoming an international pop star.",
+    "atHome": "Starz (subscription)",
+    "streamingDate": "2026-06-09",
+    "atHomeProviders": [
+      "Starz"
+    ]
   },
-  "little-women": {
-    year: 2019,
-    director: "Greta Gerwig",
-    cast: ["Saoirse Ronan","Emma Watson","Florence Pugh","Eliza Scanlen"],
-    imdbId: "tt3281548", imdb: "7.7",
-    rtSlug: "little_women_2019", rt: 95,
-    description: "The four March sisters come of age in Civil War-era Massachusetts, pursuing different futures while holding on to their bond."
+  "minions-and-monsters": {
+    "year": 2026,
+    "releaseDate": "2026-07-01",
+    "director": "Pierre Coffin",
+    "imdbId": "tt32890033",
+    "imdb": "6.3",
+    "rtSlug": "minions_and_monsters",
+    "rt": 89,
+    "description": "The Minions head to early Hollywood, where making a monster movie leads them to actual monsters.",
+    "atHome": "Peacock (subscription)",
+    "streamingDate": "2026-08-11",
+    "atHomeProviders": [
+      "Peacock"
+    ]
   },
-  "inception": {
-    year: 2010,
-    director: "Christopher Nolan",
-    cast: ["Leonardo DiCaprio","Joseph Gordon-Levitt","Elliot Page"],
-    imdbId: "tt1375666", imdb: "8.8",
-    rtSlug: "inception", rt: 86,
-    description: "A thief who steals secrets through shared dreams takes on a job in reverse: plant an idea in someone else’s mind."
+  "mother-mary": {
+    "year": 2026,
+    "releaseDate": "2026-04-17",
+    "director": "David Lowery",
+    "imdbId": "tt27200708",
+    "imdb": "5.4",
+    "rtSlug": "mother_mary",
+    "rt": 69,
+    "description": "A pop star reunites with her former costume designer ahead of a comeback, forcing both to confront their shared past.",
+    "atHome": "HBO Max (subscription)",
+    "streamingDate": "2026-05-19",
+    "atHomeProviders": [
+      "HBO Max"
+    ]
   },
-  "dark-knight": {
-    year: 2008,
-    director: "Christopher Nolan",
-    cast: ["Christian Bale","Heath Ledger","Aaron Eckhart"],
-    imdbId: "tt0468569", imdb: "9.1",
-    rtSlug: "the_dark_knight", rt: 94,
-    description: "Batman and his allies try to stop the Joker, whose attacks force Gotham to confront what it is willing to sacrifice."
+  "project-hail-mary": {
+    "year": 2026,
+    "releaseDate": "2026-03-20",
+    "director": "Phil Lord, Christopher Miller",
+    "imdbId": "tt12042730",
+    "imdb": "8.2",
+    "rtSlug": "project_hail_mary",
+    "rt": 95,
+    "description": "A science teacher wakes alone on a spacecraft and must piece together a mission to save Earth.",
+    "atHome": "Prime Video, MGM+ (subscription)",
+    "streamingDate": "2026-05-12",
+    "atHomeProviders": [
+      "Prime Video",
+      "MGM+"
+    ]
   },
-  "matrix": {
-    year: 1999,
-    director: "Lana Wachowski, Lilly Wachowski",
-    cast: ["Keanu Reeves","Laurence Fishburne","Carrie-Anne Moss"],
-    imdbId: "tt0133093", imdb: "8.7",
-    rtSlug: "matrix", rt: 83,
-    description: "A hacker discovers his world is a simulation and joins a resistance fighting the machines that control it."
+  "ready-or-not-2-here-i-come": {
+    "year": 2026,
+    "releaseDate": "2026-03-13",
+    "director": "Matt Bettinelli-Olpin, Tyler Gillett",
+    "imdbId": "tt33978029",
+    "imdb": "6.5",
+    "rtSlug": "ready_or_not_2_here_i_come",
+    "rt": 75,
+    "description": "Grace and her sister are hunted by wealthy families competing for control of a secret council.",
+    "atHome": "Disney+, Hulu (subscription)",
+    "streamingDate": "2026-05-05",
+    "atHomeProviders": [
+      "Disney+",
+      "Hulu"
+    ]
   },
-  "hamilton": {
-    year: 2020,
-    director: "Thomas Kail",
-    cast: ["Lin-Manuel Miranda","Leslie Odom Jr.","Phillipa Soo"],
-    imdbId: "tt8503618", imdb: "8.3",
-    rtSlug: "hamilton_2020", rt: 98,
-    description: "A filmed Broadway performance follows Alexander Hamilton’s rise and rivalries through a score rooted in hip-hop and musical theater."
+  "send-help": {
+    "year": 2026,
+    "releaseDate": "2026-01-30",
+    "director": "Sam Raimi",
+    "imdbId": "tt8036976",
+    "imdb": "6.7",
+    "rtSlug": "send_help",
+    "rt": 92,
+    "description": "A worker and her boss survive a plane crash and find their office power struggle following them onto a deserted island.",
+    "atHome": "Disney+, Hulu (subscription)",
+    "streamingDate": "2026-03-24",
+    "atHomeProviders": [
+      "Disney+",
+      "Hulu"
+    ]
   },
-  "star-wars": {
-    year: 1977,
-    director: "George Lucas",
-    cast: ["Mark Hamill","Harrison Ford","Carrie Fisher"],
-    imdbId: "tt0076759", imdb: "8.6",
-    rtSlug: "star_wars_episode_iv_a_new_hope", rt: 93,
-    description: "A farm boy joins a rebellion and helps rescue a princess carrying the plans to an empire’s most dangerous weapon."
+  "the-bride-2026": {
+    "year": 2026,
+    "releaseDate": "2026-03-06",
+    "director": "Maggie Gyllenhaal",
+    "imdbId": "tt30851137",
+    "imdb": "5.6",
+    "rtSlug": "the_bride_2026",
+    "rt": 57,
+    "description": "In 1930s Chicago, Frankenstein’s monster asks a scientist to bring a murdered woman back to life.",
+    "atHome": "Prime Video, HBO Max (subscription)",
+    "streamingDate": "2026-04-07",
+    "atHomeProviders": [
+      "Prime Video",
+      "HBO Max"
+    ]
   },
-  "back-to-the-future": {
-    year: 1985,
-    director: "Robert Zemeckis",
-    cast: ["Michael J. Fox","Christopher Lloyd","Lea Thompson"],
-    imdbId: "tt0088763", imdb: "8.5",
-    rtSlug: "back_to_the_future", rt: 93,
-    description: "A teenager accidentally travels to 1955 and must bring his parents together before he can return to his own time."
+  "the-devil-wears-prada-2": {
+    "year": 2026,
+    "releaseDate": "2026-05-01",
+    "director": "David Frankel",
+    "imdbId": "tt33612209",
+    "imdb": "6.3",
+    "rtSlug": "the_devil_wears_prada_2",
+    "rt": 78,
+    "description": "Miranda Priestly faces a changing magazine business and must contend with a former assistant who now holds influence in luxury fashion.",
+    "atHome": "Disney+, Hulu (subscription)",
+    "streamingDate": "2026-06-30",
+    "atHomeProviders": [
+      "Disney+",
+      "Hulu"
+    ]
   },
-  "fellowship": {
-    year: 2001,
-    director: "Peter Jackson",
-    cast: ["Elijah Wood","Ian McKellen","Viggo Mortensen"],
-    imdbId: "tt0120737", imdb: "8.9",
-    rtSlug: "the_lord_of_the_rings_the_fellowship_of_the_ring", rt: 91,
-    description: "A young hobbit and a fellowship of allies set out to destroy a ring before it falls back into the hands of its creator."
+  "the-odyssey-2026": {
+    "year": 2026,
+    "releaseDate": "2026-07-17",
+    "director": "Christopher Nolan",
+    "imdbId": "tt33764258",
+    "imdb": "8.3",
+    "rtSlug": "the_odyssey_2026",
+    "rt": 94,
+    "description": "After the Trojan War, Odysseus faces monsters and hostile waters on a years-long journey home.",
+    "atHome": "Buy on Prime Video",
+    "streamingDate": "2026-11-17",
+    "atHomeProviders": [
+      "Prime Video"
+    ]
   },
-  "pulp-fiction": {
-    year: 1994,
-    director: "Quentin Tarantino",
-    cast: ["John Travolta","Samuel L. Jackson","Uma Thurman"],
-    imdbId: "tt0110912", imdb: "8.8",
-    rtSlug: "pulp_fiction", rt: 92,
-    description: "The lives of two hitmen, a boxer, and a gangster’s wife intersect in a series of offbeat Los Angeles crime stories."
+  "the-super-mario-galaxy-movie": {
+    "year": 2026,
+    "releaseDate": "2026-04-01",
+    "director": "Aaron Horvath, Michael Jelenic",
+    "imdbId": "tt28650488",
+    "imdb": "6.2",
+    "rtSlug": "the_super_mario_galaxy_movie",
+    "rt": 42,
+    "description": "Mario and Luigi take their adventures into space, where new allies and old enemies await.",
+    "atHome": "Netflix, Peacock (subscription)",
+    "streamingDate": "2026-05-19",
+    "atHomeProviders": [
+      "Netflix",
+      "Peacock"
+    ]
   },
-  "truman-show": {
-    year: 1998,
-    director: "Peter Weir",
-    cast: ["Jim Carrey","Laura Linney","Ed Harris"],
-    imdbId: "tt0120382", imdb: "8.2",
-    rtSlug: "truman_show", rt: 94,
-    description: "A cheerful insurance salesman begins to suspect that his picture-perfect hometown and everyone in it are part of a television show."
+  "the-weight-2026": {
+    "year": 2026,
+    "releaseDate": "2026-01-26",
+    "director": "Padraic McKinley",
+    "imdbId": "tt10794054",
+    "imdb": "6.7",
+    "rtSlug": "the_weight_2026",
+    "rt": 93,
+    "description": "A Depression-era prisoner agrees to move gold through the Oregon wilderness for a chance to see his daughter again.",
+    "atHome": "Rent or buy on Prime Video",
+    "streamingDate": "2026-10-20",
+    "atHomeProviders": [
+      "Prime Video"
+    ]
   },
+  "wuthering-heights-2026": {
+    "year": 2026,
+    "releaseDate": "2026-02-13",
+    "director": "Emerald Fennell",
+    "imdbId": "tt32897959",
+    "imdb": "6.1",
+    "rtSlug": "wuthering_heights_2026",
+    "rt": 57,
+    "description": "Catherine and Heathcliff’s intense bond turns destructive amid social pressure and thwarted ambitions on the Yorkshire moors.",
+    "atHome": "Prime Video, HBO Max (subscription)",
+    "streamingDate": "2026-03-31",
+    "atHomeProviders": [
+      "Prime Video",
+      "HBO Max"
+    ]
+  },
+  "goat-2026": {
+    "year": 2026,
+    "releaseDate": "2026-02-13",
+    "director": "Tyree Dillihay",
+    "imdbId": "tt27613895",
+    "imdb": "6.6",
+    "rtSlug": "goat_2026",
+    "rt": 83,
+    "description": "An undersized goat gets a shot at competing in a fast, full-contact sport dominated by much larger animals.",
+    "atHome": "Netflix (subscription)",
+    "streamingDate": "2026-03-24",
+    "atHomeProviders": [
+      "Netflix"
+    ]
+  }
 };
 
 const recommendationCatalog = [
   {
-    id: "interstellar", title: "Interstellar",
-    poster: "gEU2QniE6E77NI6lCU6MxlNBvIx.jpg",
-    preferences: ["mentally-engaged","interstellar","dune","back-to-the-future"]
+    "id": "28-years-later-the-bone-temple",
+    "title": "28 Years Later: The Bone Temple",
+    "poster": "28-years-later-the-bone-temple-still.jpg",
+    "preferences": [
+      "excited",
+      "emotional",
+      "justice",
+      "interstellar",
+      "horror",
+      "knives-out"
+    ]
   },
   {
-    id: "grand-budapest", title: "The Grand Budapest Hotel",
-    poster: "eWdyYQreja6JGCzqHWXpWHDrrPo.jpg",
-    preferences: ["chill-out","hamilton","dune","knives-out"]
+    "id": "backrooms",
+    "title": "Backrooms",
+    "poster": "backrooms-still.jpg",
+    "preferences": [
+      "curious",
+      "excited",
+      "interstellar",
+      "dune",
+      "back-to-the-future",
+      "fellowship",
+      "knives-out",
+      "horror"
+    ]
   },
   {
-    id: "parasite", title: "Parasite",
-    poster: "7IiTTgloJzvGI1TAYymCfbfl3vT.jpg",
-    preferences: ["mentally-engaged","excite","knives-out"]
+    "id": "cold-storage-2026",
+    "title": "Cold Storage",
+    "poster": "cold-storage-2026-still.jpg",
+    "preferences": [
+      "excited",
+      "curious",
+      "interstellar",
+      "nature",
+      "ambition",
+      "horror",
+      "back-to-the-future",
+      "comedy"
+    ]
   },
   {
-    id: "past-lives", title: "Past Lives",
-    poster: "k3waqVXSnvCZWfJYNtdamTgTtTA.jpg",
-    preferences: ["chill-out","mentally-engaged"]
+    "id": "disclosure-day",
+    "title": "Disclosure Day",
+    "poster": "disclosure-day-still.jpg",
+    "preferences": [
+      "curious",
+      "excited",
+      "interstellar",
+      "truman-show",
+      "justice",
+      "back-to-the-future",
+      "knives-out",
+      "drama"
+    ]
   },
   {
-    id: "spider-verse", title: "Spider-Man: Into the Spider-Verse",
-    poster: "iiZZdoQBEYBv6id8su7ImL0oCbD.jpg",
-    preferences: ["excite","animation","dark-knight","back-to-the-future","dune"]
+    "id": "finding-emily",
+    "title": "Finding Emily",
+    "poster": "finding-emily-still.jpg",
+    "preferences": [
+      "happy",
+      "relaxed",
+      "emotional",
+      "relationships",
+      "ambition",
+      "whiplash",
+      "romance",
+      "comedy"
+    ]
   },
   {
-    id: "arrival", title: "Arrival",
-    poster: "x2FJsf1ElAgr63Y3PNPtJrcmpoe.jpg",
-    preferences: ["mentally-engaged","interstellar","back-to-the-future","knives-out"]
+    "id": "forgotten-island",
+    "title": "Forgotten Island",
+    "poster": "forgotten-island-still.jpg",
+    "preferences": [
+      "happy",
+      "relaxed",
+      "emotional",
+      "dune",
+      "relationships",
+      "nature",
+      "comedy",
+      "animation",
+      "fellowship"
+    ]
   },
   {
-    id: "whiplash", title: "Whiplash",
-    poster: "7fn624j5lj3xTme2SgiLCeuedmO.jpg",
-    preferences: ["excite","whiplash"]
+    "id": "hoppers",
+    "title": "Hoppers",
+    "poster": "hoppers-still.jpg",
+    "preferences": [
+      "happy",
+      "relaxed",
+      "interstellar",
+      "nature",
+      "relationships",
+      "fellowship",
+      "comedy",
+      "animation"
+    ]
   },
   {
-    id: "spirited-away", title: "Spirited Away",
-    poster: "39wmItIWsg5sZMyRUHLkWBcuVCM.jpg",
-    preferences: ["chill-out","animation","dune","fellowship"]
+    "id": "making-marie-antoinette",
+    "title": "Making Marie Antoinette",
+    "poster": "making-marie-antoinette-still.jpg",
+    "preferences": [
+      "curious",
+      "relaxed",
+      "emotional",
+      "whiplash",
+      "hamilton",
+      "ambition",
+      "relationships",
+      "documentary"
+    ]
   },
   {
-    id: "knives-out", title: "Knives Out",
-    poster: "pThyQovXQrw2m0s9x82twj48Jq4.jpg",
-    preferences: ["mentally-engaged","knives-out"]
+    "id": "mercy-2026",
+    "title": "Mercy",
+    "poster": "mercy-2026-still.jpg",
+    "preferences": [
+      "excited",
+      "curious",
+      "justice",
+      "interstellar",
+      "truman-show",
+      "back-to-the-future",
+      "dark-knight",
+      "knives-out",
+      "drama"
+    ]
   },
   {
-    id: "dune", title: "Dune",
-    poster: "d5NXSklXo0qyIYkgV94XAgMIckC.jpg",
-    preferences: ["excite","hamilton","dune","back-to-the-future","dark-knight"]
+    "id": "michael",
+    "title": "Michael",
+    "poster": "michael-still.jpg",
+    "preferences": [
+      "emotional",
+      "happy",
+      "whiplash",
+      "ambition",
+      "relationships",
+      "truman-show",
+      "drama"
+    ]
   },
   {
-    id: "little-women", title: "Little Women",
-    poster: "yn5ihODtZ7ofn8pDYfxCmxh8AXI.jpg",
-    preferences: ["chill-out","background","hamilton"]
+    "id": "minions-and-monsters",
+    "title": "Minions & Monsters",
+    "poster": "minions-and-monsters-still.jpg",
+    "preferences": [
+      "happy",
+      "relaxed",
+      "dune",
+      "whiplash",
+      "truman-show",
+      "ambition",
+      "fellowship",
+      "comedy",
+      "animation"
+    ]
   },
   {
-    id: "inception", title: "Inception",
-    poster: "oYuLEt3zVCKq57qu2F8dT7NIa6f.jpg",
-    preferences: ["mentally-engaged","excite","dune","back-to-the-future","dark-knight"]
+    "id": "mother-mary",
+    "title": "Mother Mary",
+    "poster": "mother-mary-still.jpg",
+    "preferences": [
+      "emotional",
+      "curious",
+      "whiplash",
+      "ambition",
+      "relationships",
+      "truman-show",
+      "knives-out",
+      "drama"
+    ]
   },
   {
-    id: "dark-knight", title: "The Dark Knight",
-    poster: "qJ2tW6WMUDux911r6m7haRef0WH.jpg",
-    preferences: ["excite","knives-out","dark-knight"]
+    "id": "project-hail-mary",
+    "title": "Project Hail Mary",
+    "poster": "project-hail-mary-still.jpg",
+    "preferences": [
+      "curious",
+      "emotional",
+      "happy",
+      "interstellar",
+      "nature",
+      "relationships",
+      "ambition",
+      "back-to-the-future"
+    ]
   },
   {
-    id: "matrix", title: "The Matrix",
-    poster: "f89U3ADr1oiB1s9GkdPOEpXUk5H.jpg",
-    preferences: ["mentally-engaged","excite","interstellar","dune","back-to-the-future","dark-knight"]
+    "id": "ready-or-not-2-here-i-come",
+    "title": "Ready or Not 2: Here I Come",
+    "poster": "ready-or-not-2-here-i-come-still.jpg",
+    "preferences": [
+      "excited",
+      "justice",
+      "relationships",
+      "ambition",
+      "horror",
+      "knives-out",
+      "comedy"
+    ]
   },
   {
-    id: "hamilton", title: "Hamilton",
-    poster: "h1B7tW0t399VDjAcWJh8m87469b.jpg",
-    preferences: ["background","hamilton","whiplash"]
+    "id": "send-help",
+    "title": "Send Help",
+    "poster": "send-help-still.jpg",
+    "preferences": [
+      "excited",
+      "curious",
+      "ambition",
+      "nature",
+      "justice",
+      "horror",
+      "comedy",
+      "knives-out"
+    ]
   },
   {
-    id: "star-wars", title: "Star Wars",
-    poster: "6FfCtAuVAW8XJjZ7eWeLibRLWTw.jpg",
-    preferences: ["excite","background","dune","back-to-the-future","dark-knight"]
+    "id": "the-bride-2026",
+    "title": "THE BRIDE!",
+    "poster": "the-bride-2026-still.jpg",
+    "preferences": [
+      "emotional",
+      "curious",
+      "excited",
+      "relationships",
+      "justice",
+      "fellowship",
+      "horror",
+      "romance",
+      "drama"
+    ]
   },
   {
-    id: "back-to-the-future", title: "Back to the Future",
-    poster: "fNOH9f1aA7XRTzl1sAOx9iF553Q.jpg",
-    preferences: ["chill-out","background","interstellar","back-to-the-future"]
+    "id": "the-devil-wears-prada-2",
+    "title": "The Devil Wears Prada 2",
+    "poster": "the-devil-wears-prada-2-still.jpg",
+    "preferences": [
+      "happy",
+      "curious",
+      "ambition",
+      "truman-show",
+      "whiplash",
+      "comedy",
+      "drama"
+    ]
   },
   {
-    id: "fellowship", title: "The Lord of the Rings: The Fellowship of the Ring",
-    poster: "6oom5QYQ2yQTMJIbnvbkBL9cHo6.jpg",
-    preferences: ["excite","dune","fellowship","dark-knight"]
+    "id": "the-odyssey-2026",
+    "title": "The Odyssey",
+    "poster": "the-odyssey-2026-still.jpg",
+    "preferences": [
+      "excited",
+      "emotional",
+      "hamilton",
+      "dune",
+      "nature",
+      "relationships",
+      "ambition",
+      "dark-knight",
+      "fellowship"
+    ]
   },
   {
-    id: "pulp-fiction", title: "Pulp Fiction",
-    poster: "d5iIlFn5s0ImszYzBPb8JPIfbXD.jpg",
-    preferences: ["mentally-engaged","excite","knives-out"]
+    "id": "the-super-mario-galaxy-movie",
+    "title": "The Super Mario Galaxy Movie",
+    "poster": "the-super-mario-galaxy-movie-still.jpg",
+    "preferences": [
+      "happy",
+      "relaxed",
+      "excited",
+      "dune",
+      "relationships",
+      "fellowship",
+      "comedy",
+      "animation"
+    ]
   },
   {
-    id: "truman-show", title: "The Truman Show",
-    poster: "vuza0WqY239yBXOadKlGwJsZJFE.jpg",
-    preferences: ["chill-out","mentally-engaged","truman-show"]
+    "id": "the-weight-2026",
+    "title": "The Weight",
+    "poster": "the-weight-2026-still.jpg",
+    "preferences": [
+      "excited",
+      "emotional",
+      "hamilton",
+      "justice",
+      "nature",
+      "relationships",
+      "drama",
+      "knives-out"
+    ]
+  },
+  {
+    "id": "wuthering-heights-2026",
+    "title": "Wuthering Heights",
+    "poster": "wuthering-heights-2026-still.jpg",
+    "preferences": [
+      "emotional",
+      "relationships",
+      "ambition",
+      "hamilton",
+      "romance",
+      "drama"
+    ]
+  },
+  {
+    "id": "goat-2026",
+    "title": "GOAT",
+    "poster": "goat-2026-still.jpg",
+    "preferences": [
+      "happy",
+      "relaxed",
+      "sports",
+      "ambition",
+      "animation",
+      "comedy"
+    ]
   }
 ];
