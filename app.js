@@ -94,9 +94,11 @@ let flight;
 
 function fitViewport() {
   const viewport = window.visualViewport;
-  const width = window.innerWidth;
-  const height = Math.floor(viewport && viewport.scale === 1
-    ? Math.min(viewport.height, window.innerHeight) : window.innerHeight);
+  const width = document.documentElement.clientWidth || window.innerWidth;
+  const layoutHeight = window.innerHeight || document.documentElement.clientHeight;
+  const viewportHeight = viewport && viewport.height > 0 && Math.abs(viewport.scale - 1) < .01
+    ? Math.min(viewport.height, layoutHeight) : layoutHeight;
+  const height = Math.floor(viewportHeight);
   const style = document.documentElement.style;
   style.setProperty("--viewport-height", height + "px");
   document.documentElement.classList.toggle("compact", height < 420);
@@ -112,7 +114,7 @@ function fitViewport() {
     style.setProperty("--poster-height", cardHeight + "px");
     const portraitWidth = Math.floor(cardHeight * 2 / 3);
     const cardWidth = height < 420 && width > height
-      ? Math.min(centeredWidth, Math.max(290, portraitWidth))
+      ? Math.min(centeredWidth, Math.max(290, Math.floor(centeredWidth * .6), portraitWidth))
       : portraitWidth;
     style.setProperty("--poster-width", Math.max(0, cardWidth) + "px");
   }
@@ -263,7 +265,6 @@ function showMovieLists() {
   recommendationScreen.hidden = true;
   byId("watchlist-screen").hidden = false;
   fitViewport();
-  window.scrollTo(0, 0);
   byId("watchlist-heading").focus();
 }
 
@@ -280,7 +281,6 @@ function showRecommendations() {
   recommendationScreen.hidden = false;
   renderRecommendation();
   fitViewport();
-  window.scrollTo(0, 0);
   recommendationCard.focus();
 }
 
@@ -375,32 +375,34 @@ function enableSwipes(container, actions, commit) {
 
   if (window.PointerEvent) {
     container.addEventListener("pointerdown", event => {
-      if (!event.isPrimary || event.button !== 0) return;
+      if (event.pointerType === "touch" || !event.isPrimary || event.button !== 0) return;
       const card = start(event.target, event, event.pointerId);
-      if (card) card.setPointerCapture(event.pointerId);
+      if (!card) return;
+      event.preventDefault();
+      if (typeof card.setPointerCapture === "function") card.setPointerCapture(event.pointerId);
     });
     container.addEventListener("pointermove", event => move(event, event.pointerId));
     for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
       container.addEventListener(type, event => end(event, event.pointerId, type === "pointerup"));
     }
-  } else {
-    container.addEventListener("touchstart", event => {
-      if (event.touches.length !== 1) return;
-      const point = event.changedTouches[0];
-      start(event.target, point, point.identifier);
-    }, { passive: true });
-    container.addEventListener("touchmove", event => {
+  }
+
+  container.addEventListener("touchstart", event => {
+    if (event.touches.length !== 1) return;
+    const point = event.changedTouches[0];
+    start(event.target, point, point.identifier);
+  }, { passive: true });
+  container.addEventListener("touchmove", event => {
+    const point = Array.prototype.find.call(event.changedTouches, touch => drag && touch.identifier === drag.pointerId);
+    if (!point) return;
+    if (event.cancelable) event.preventDefault();
+    move(point, point.identifier);
+  }, { passive: false });
+  for (const type of ["touchend", "touchcancel"]) {
+    container.addEventListener(type, event => {
       const point = Array.prototype.find.call(event.changedTouches, touch => drag && touch.identifier === drag.pointerId);
-      if (!point) return;
-      event.preventDefault();
-      move(point, point.identifier);
-    }, { passive: false });
-    for (const type of ["touchend", "touchcancel"]) {
-      container.addEventListener(type, event => {
-        const point = Array.prototype.find.call(event.changedTouches, touch => drag && touch.identifier === drag.pointerId);
-        if (point) end(point, point.identifier, type === "touchend");
-      });
-    }
+      if (point) end(point, point.identifier, type === "touchend");
+    });
   }
 }
 
