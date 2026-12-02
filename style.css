@@ -50,10 +50,10 @@ main { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; he
 }
 .screen-header { padding: 8px 10px 0; text-align: left; background: #151a22; }
 .screen-header h1 { margin: 0; color: #a49b90; font-size: 10px; font-weight: 700; font-style: italic; }
-.welcome-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; padding: 16px 20px; text-align: center; background: linear-gradient(#151a22 0%, rgba(21,26,34,.58) 14%, rgba(21,26,34,.88) 44%, rgba(21,26,34,.85) 59%, rgba(21,26,34,.58)), url("welcome-movie-night.jpg") center / cover no-repeat; }
+.welcome-screen { display: flex; flex-direction: column; align-items: center; justify-content: center; min-height: 0; padding: 16px 20px; text-align: center; background: linear-gradient(#151a22 0%, rgba(21,26,34,.69) 14%, rgba(21,26,34,.91) 44%, rgba(21,26,34,.89) 59%, rgba(21,26,34,.69)), url("welcome-movie-night.jpg") center / cover no-repeat; }
 @media (min-aspect-ratio: 1/1) {
   .welcome-screen {
-    background: linear-gradient(#151a22 0%, rgba(21,26,34,.58) 14%, rgba(21,26,34,.88) 44%, rgba(21,26,34,.85) 59%, rgba(21,26,34,.58)),
+    background: linear-gradient(#151a22 0%, rgba(21,26,34,.69) 14%, rgba(21,26,34,.91) 44%, rgba(21,26,34,.89) 59%, rgba(21,26,34,.69)),
       url("welcome-movie-night.jpg") center / auto 100% no-repeat,
       linear-gradient(rgba(21,26,34,.87), rgba(21,26,34,.87)),
       url("welcome-movie-night.jpg") center / cover no-repeat;
@@ -68,9 +68,11 @@ main { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; he
 .selection-options { display: grid; grid-template-rows: repeat(5, minmax(0, 1fr)); grid-gap: 11px; width: 100%; min-height: 0; }
 .selection-screen[data-category="interests"] .selection-options,
 .selection-screen[data-category="genres"] .selection-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.selection-option { position: relative; display: block; min-width: 0; min-height: 0; padding: 0; overflow: hidden; border: 0; border-radius: 12px; background: #776756; color: var(--ink); box-shadow: 0 3px 9px rgba(10, 13, 18, .32); transition: transform 130ms ease-out; }
-.selection-option[aria-pressed="true"] { box-shadow: var(--selection-ring); animation: preference-flip 360ms ease-in-out; }
-.selection-option[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 4px; right: 5px; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--selected-color); color: var(--ink); font-size: 14px; font-weight: 700; animation: selection-mark 310ms step-end; pointer-events: none; }
+.selection-option { position: relative; display: block; min-width: 0; min-height: 0; padding: 0; overflow: hidden; border: 0; border-radius: 12px; background: #776756; color: var(--ink); box-shadow: 0 3px 9px rgba(10, 13, 18, .32); }
+.selection-option[aria-pressed="true"] { box-shadow: var(--selection-ring); }
+.selection-option.is-flipping { animation: preference-flip 360ms ease-in-out 1; }
+.selection-option[aria-pressed="true"]::after { content: "✓"; position: absolute; top: 4px; right: 5px; display: flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 50%; background: var(--selected-color); color: var(--ink); font-size: 14px; font-weight: 700; pointer-events: none; }
+.selection-option.is-flipping::after { animation: selection-mark 310ms step-end 1; }
 .selection-option:active { transform: scale(.97); }
 @keyframes preference-flip {
   0% { transform: perspective(600px) rotateY(0deg) scale(.97); box-shadow: 0 3px 9px rgba(10, 13, 18, .32); }
@@ -114,15 +116,14 @@ main { display: grid; grid-template-rows: auto minmax(0, 1fr); height: 100vh; he
 .swipe-card.dragging { cursor: grabbing; box-shadow: 0 22px 48px #0a0d1299; }
 .swipe-card.returning { transition: transform 170ms ease-out; }
 
-.deck-actions { position: relative; z-index: 2; display: flex; flex: 0 0 auto; align-items: center; justify-content: center; width: 100%; margin-top: 10px; }
-.reaction { display: flex; flex-direction: column; align-items: center; min-width: 0; margin: 0 5px; padding: 0 4px; border: 0; background: transparent; font-size: 12px; font-weight: 700; color: var(--muted); }
+.deck-actions { position: relative; z-index: 2; display: grid; flex: 0 0 auto; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: start; width: 100%; max-width: 360px; margin-top: 10px; }
+.reaction { display: flex; flex-direction: column; align-items: center; min-width: 0; margin: 0; padding: 0 4px; text-align: center; border: 0; background: transparent; font-size: 12px; font-weight: 700; color: var(--muted); }
 .reaction span { display: flex; align-items: center; justify-content: center; width: 54px; height: 54px; margin-bottom: 4px; border: 2px solid #847c71; border-radius: 50%; background: var(--panel); color: var(--text); font-size: 28px; line-height: 1; }
 .reaction:hover:not(:disabled) span { box-shadow: inset 0 0 0 2px currentColor; }
 .reaction:active:not(:disabled) span { transform: scale(.9); box-shadow: inset 0 0 0 2px currentColor; }
 @media (prefers-reduced-motion: reduce) {
-  .selection-option { transition: none; }
   .selection-option:active { transform: none; }
-  .selection-option[aria-pressed="true"], .selection-option[aria-pressed="true"]::after { animation: none; }
+  .selection-option.is-flipping, .selection-option.is-flipping::after { animation: none; }
   #get-started:active, .reaction:active:not(:disabled) span { transform: none; }
   #get-started.starting { animation: none; }
   .swipe-card.returning { transition: none; }

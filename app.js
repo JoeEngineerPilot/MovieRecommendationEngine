@@ -435,7 +435,9 @@ function showSelection(categoryId) {
     button.addEventListener("click", () => {
       if (selectedPreferences.has(preference.id)) selectedPreferences.delete(preference.id);
       else selectedPreferences.add(preference.id);
-      button.setAttribute("aria-pressed", String(selectedPreferences.has(preference.id)));
+      const selected = selectedPreferences.has(preference.id);
+      button.setAttribute("aria-pressed", String(selected));
+      button.classList.toggle("is-flipping", selected);
       selectionContinue.disabled = selectedPreferences.size === 0;
     });
     selectionOptions.appendChild(button);
