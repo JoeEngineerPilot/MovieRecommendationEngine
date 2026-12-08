@@ -84,11 +84,14 @@ const recommendationActions = byId("recommendation-actions");
 const recommendationStage = byId("recommendation-stage");
 const recommendationCard = byId("recommendation-card");
 const recommendationLayers = byId("recommendation-layers");
+const watchlistScreen = byId("watchlist-screen");
 const recommendationLimit = 15;
 const cardStep = 3;
 const selections = { mood: new Set(), interests: new Set(), genres: new Set() };
 const movieReactions = new Map();
+const shownMovies = new Map();
 let recommendedMovies = [];
+let currentMovieIndex = 0;
 let drag;
 let flight;
 
@@ -104,7 +107,7 @@ function fitViewport() {
   document.documentElement.classList.toggle("compact", height < 420);
 
   if (!recommendationScreen.hidden) {
-    const spread = cardStep * (recommendedMovies.length - 1);
+    const spread = cardStep * Math.max(0, recommendedMovies.length - 1);
     const centeredWidth = Math.max(0, recommendationStage.clientWidth - 2 * spread);
     const cardHeight = Math.max(0, Math.min(
       recommendationStage.clientHeight - spread,
@@ -118,16 +121,6 @@ function fitViewport() {
       : portraitWidth;
     style.setProperty("--poster-width", Math.max(0, cardWidth) + "px");
   }
-  const lists = ["watchlist", "loved-list"];
-  const total = lists.reduce((count, list) => count + byId(list + "-grid").children.length, 0);
-  const columns = width >= 540 || width > height ? 5 : total > 12 ? 4 : 3;
-  style.setProperty("--watchlist-columns", columns);
-  lists.forEach(list => {
-    const grid = byId(list + "-grid");
-    const rows = Math.ceil(grid.children.length / columns);
-    byId(list + "-group").style.flexGrow = rows;
-    grid.style.setProperty("--watchlist-rows", Math.max(1, rows));
-  });
 }
 
 function createPreferenceCard(preference) {
@@ -155,16 +148,13 @@ function createPreferenceCard(preference) {
 }
 
 function rankedMovies(today = new Date()) {
-  const cutoff = new Date(today.getTime());
-  const day = cutoff.getDate();
-  cutoff.setFullYear(cutoff.getFullYear() - 1);
-  if (cutoff.getDate() !== day) cutoff.setDate(0);
   const dateKey = date => date.getFullYear() + "-" +
     ("0" + (date.getMonth() + 1)).slice(-2) + "-" + ("0" + date.getDate()).slice(-2);
-  const earliest = dateKey(cutoff);
+  const earliest = "2026-07-01";
   const latest = dateKey(today);
   const preferenceGroups = categories.map(category => Array.from(selections[category.id]));
   return recommendationCatalog
+    .filter(movie => !shownMovies.has(movie.id) && (!movie.moreOnly || shownMovies.size > 0))
     .map((movie, order) => ({
       id: movie.id,
       title: movie.title,
@@ -175,11 +165,14 @@ function rankedMovies(today = new Date()) {
       order
     }))
     .filter(movie => {
-      const { atHomeProviders, streamingDate, imdb, rt } = movie.details;
-      const meetsImdbRating = imdb === null || (Number.isFinite(movie.imdbRating) && movie.imdbRating >= 6);
+      const { atHomeProviders, streamingDate, theatricalReleaseDate, imdb, rt, pressCoverage } = movie.details;
+      const hasPressCoverage = Array.isArray(pressCoverage) && pressCoverage.some(article => article.outlet && article.url);
+      const meetsImdbRating = imdb === null ? hasPressCoverage : Number.isFinite(movie.imdbRating) && movie.imdbRating >= 6;
+      const meetsCriticsRating = rt === null ? hasPressCoverage : Number.isFinite(rt) && rt >= 50;
       const hasOtherProvider = atHomeProviders.some(provider => provider !== "Fandango at Home");
-      return meetsImdbRating && Number.isFinite(rt) && rt >= 50 && hasOtherProvider &&
-        streamingDate >= earliest && streamingDate <= latest;
+      return meetsImdbRating && meetsCriticsRating && hasOtherProvider &&
+        streamingDate >= earliest && streamingDate <= latest &&
+        theatricalReleaseDate >= earliest && theatricalReleaseDate <= latest;
     })
     .map(movie => {
       let matchedGroups = 0;
@@ -199,9 +192,9 @@ function rankedMovies(today = new Date()) {
     .slice(0, recommendationLimit);
 }
 
-function renderRecommendationCaption(prefix, details) {
+function renderMovieDetails(prefix, details) {
   const imdb = details.imdb === null ? "Not rated yet" : details.imdb + "/10";
-  const critics = Number.isFinite(details.rt) ? details.rt + "%" : "Unavailable";
+  const critics = details.rt === null ? "Not rated yet" : Number.isFinite(details.rt) ? details.rt + "%" : "Unavailable";
   byId(prefix + "-description").textContent = details.description;
   byId(prefix + "-director").textContent = "Directed by " + details.director;
   byId(prefix + "-ratings").textContent = "IMDb " + imdb + " · Rotten Tomatoes " + critics;
@@ -209,68 +202,121 @@ function renderRecommendationCaption(prefix, details) {
 }
 
 function renderRecommendation() {
-  const index = movieReactions.size;
+  const index = currentMovieIndex;
   const movie = recommendedMovies[index];
   if (!movie) {
-    showMovieLists();
+    showWatchlist();
     return;
   }
+  recommendationCard.style.setProperty("--card-offset", index * cardStep + "px");
   byId("recommendation-position").textContent = `${recommendedMovies.length - index} movies left, including this one.`;
   byId("recommendation-title").textContent = `${movie.title} (${movie.details.year})`;
-  renderRecommendationCaption("recommendation", movie.details);
+  renderMovieDetails("recommendation", movie.details);
   byId("recommendation-poster").src = "posters/" + movie.poster;
   const next = recommendedMovies[index + 1];
   const preview = byId("recommendation-preview");
   preview.hidden = !next;
   if (next) {
-    renderRecommendationCaption("recommendation-preview", next.details);
+    byId("recommendation-preview-title").textContent = `${next.title} (${next.details.year})`;
+    renderMovieDetails("recommendation-preview", next.details);
     byId("recommendation-preview-poster").src = "posters/" + next.poster;
-    preview.style.setProperty("--layer-offset", cardStep + "px");
+    preview.style.setProperty("--card-offset", (index + 1) * cardStep + "px");
   }
 
-  recommendationLayers.textContent = "";
-  for (let depth = recommendedMovies.length - index - 1; depth >= 2; depth -= 1) {
+  renderDeckLayers(recommendationLayers, recommendedMovies.length, index);
+}
+
+function renderDeckLayers(layers, count, index) {
+  layers.textContent = "";
+  for (let depth = count - 1; depth >= index + 2; depth -= 1) {
     const layer = document.createElement("div");
     layer.className = "recommendation-layer";
-    layer.style.setProperty("--layer-offset", depth * cardStep + "px");
-    recommendationLayers.appendChild(layer);
+    layer.style.setProperty("--card-offset", depth * cardStep + "px");
+    layers.appendChild(layer);
   }
 }
 
-function renderMovieList(list, reaction) {
-  const movies = recommendedMovies.filter(movie => movieReactions.get(movie.id) === reaction);
-  const grid = byId(list + "-grid");
+const movieLists = {
+  watchlist: { title: "Your Watchlist", empty: "No movies added to your watchlist." },
+  like: { title: "Loved It List", empty: "No movies marked Loved It." },
+  pass: { title: "Not Interested List", empty: "No movies marked Not Interested." }
+};
+
+function showWatchlist(category = "watchlist") {
+  const list = movieLists[category];
+  byId("watchlist-heading").textContent = list.title;
+  byId("watchlist-empty").textContent = list.empty;
+  byId("movie-list-nav").querySelectorAll("[data-list]").forEach(button => {
+    button.setAttribute("aria-pressed", String(button.dataset.list === category));
+  });
+  const movies = Array.from(shownMovies.values()).filter(movie => movieReactions.get(movie.id) === category);
+  const grid = byId("watchlist-grid");
   grid.textContent = "";
   movies.forEach(movie => {
     const tile = document.createElement("li");
-    const artwork = document.createElement("div");
+    const button = document.createElement("button");
     const image = document.createElement("img");
-    const title = document.createElement("h3");
-    artwork.className = "list-poster";
+    const title = document.createElement("span");
+    button.type = "button";
+    button.className = "watchlist-movie";
+    button.setAttribute("aria-haspopup", "dialog");
+    button.addEventListener("click", () => showWatchlistDescription(movie, button));
     image.src = "posters/" + movie.poster;
     image.alt = "";
     title.textContent = movie.title;
-    artwork.appendChild(image);
-    tile.appendChild(artwork);
-    tile.appendChild(title);
+    button.appendChild(image);
+    button.appendChild(title);
+    tile.appendChild(button);
     grid.appendChild(tile);
   });
-  grid.hidden = movies.length === 0;
-  byId(list + "-empty").hidden = movies.length > 0;
+
+  const scrollArea = grid.parentElement;
+  scrollArea.scrollTop = 0;
+  byId("watchlist-empty").hidden = movies.length > 0;
+  recommendationScreen.hidden = true;
+  watchlistScreen.hidden = false;
+  byId("recommend-more").disabled = rankedMovies().length === 0;
+  byId("watchlist-heading").focus();
 }
 
-function showMovieLists() {
-  renderMovieList("watchlist", "watchlist");
-  renderMovieList("loved-list", "like");
-  recommendationScreen.hidden = true;
-  byId("watchlist-screen").hidden = false;
-  fitViewport();
-  byId("watchlist-heading").focus();
+let describedMovie;
+
+function showWatchlistDescription(movie, trigger) {
+  describedMovie = { movie, trigger };
+  byId("watchlist-detail-title").textContent = `${movie.title} (${movie.details.year})`;
+  renderMovieDetails("watchlist-detail", movie.details);
+  const dialog = byId("watchlist-details");
+  dialog.querySelectorAll("[data-reaction]").forEach(button => {
+    button.hidden = button.dataset.reaction === movieReactions.get(movie.id);
+  });
+  dialog.hidden = false;
+  dialog.focus();
+}
+
+function closeWatchlistDescription(focusTarget = describedMovie.trigger) {
+  byId("watchlist-details").hidden = true;
+  describedMovie = undefined;
+  focusTarget.focus();
+}
+
+function reactToWatchlistMovie(choice) {
+  const { movie, trigger } = describedMovie;
+  const tile = trigger.parentElement;
+  const nextTile = tile.nextElementSibling || tile.previousElementSibling;
+  const grid = tile.parentElement;
+  movieReactions.set(movie.id, choice);
+  grid.removeChild(tile);
+  if (!grid.children.length) {
+    byId("watchlist-empty").hidden = false;
+  }
+  closeWatchlistDescription(nextTile ? nextTile.firstElementChild : byId("watchlist-heading"));
 }
 
 function showRecommendations() {
   recommendedMovies = rankedMovies();
-  movieReactions.clear();
+  currentMovieIndex = 0;
+  recommendedMovies.forEach(movie => shownMovies.set(movie.id, movie));
+  watchlistScreen.hidden = true;
   calculatingScreen.hidden = true;
   const empty = byId("recommendation-empty");
   empty.hidden = recommendedMovies.length !== 0;
@@ -308,9 +354,10 @@ function positionCard(card, actions, x, y, choice) {
 }
 
 function reactToRecommendation(choice) {
-  const movie = recommendedMovies[movieReactions.size];
+  const movie = recommendedMovies[currentMovieIndex];
   if (!movie || recommendationScreen.hidden || flight || drag) return;
   movieReactions.set(movie.id, choice);
+  currentMovieIndex += 1;
   animateReaction(recommendationCard, recommendationActions, choice, renderRecommendation);
 }
 
@@ -463,6 +510,31 @@ selectionContinue.addEventListener("click", () => {
   }
   calculateRecommendations();
 });
+byId("movie-list-nav").addEventListener("click", event => {
+  const button = event.target.closest("[data-list]");
+  if (button && button.getAttribute("aria-pressed") !== "true") showWatchlist(button.dataset.list);
+});
+const watchlistDetails = byId("watchlist-details");
+watchlistDetails.addEventListener("click", event => {
+  const button = event.target.closest("[data-reaction]");
+  if (button && !button.hidden) reactToWatchlistMovie(button.dataset.reaction);
+  else closeWatchlistDescription();
+});
+watchlistDetails.addEventListener("keydown", event => {
+  if (event.key === "Escape" || (event.target === watchlistDetails && ["Enter", " "].includes(event.key))) {
+    event.preventDefault();
+    closeWatchlistDescription();
+  } else if (event.key === "Tab") {
+    const buttons = watchlistDetails.querySelectorAll("[data-reaction]:not([hidden])");
+    const first = buttons[0];
+    const last = buttons[buttons.length - 1];
+    if (event.target === watchlistDetails || event.target === (event.shiftKey ? first : last)) {
+      event.preventDefault();
+      (event.shiftKey ? last : first).focus();
+    }
+  }
+});
+byId("recommend-more").addEventListener("click", showRecommendations);
 enableSwipes(recommendationStage, recommendationActions, reactToRecommendation);
 recommendationActions.addEventListener("click", event => {
   const button = event.target.closest("[data-reaction]");

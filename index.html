@@ -1,13 +1,13 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Bill and Joe's Shows</title>
   <link rel="icon" href="data:,">
-  <link rel="stylesheet" href="style.css">
-  <script src="movie-details.js" defer></script>
-  <script src="app.js" defer></script>
+  <link rel="stylesheet" href="style.css?v=5631f7786707">
+  <script src="movie-details.js?v=0ebd03c8d5a5" defer></script>
+  <script src="app.js?v=2a9087d5a3ca" defer></script>
 </head>
 <body>
   <main>
@@ -29,7 +29,7 @@
     <section id="calculating-screen" class="calculating-screen" aria-labelledby="calculating-message" hidden>
       <h2 id="calculating-message" tabindex="-1"></h2>
     </section>
-    <p id="recommendation-empty" class="calculating-screen" tabindex="-1" hidden>No eligible movies were released to streaming in the past year.</p>
+    <p id="recommendation-empty" class="calculating-screen" tabindex="-1" hidden>No eligible movies were released in theaters and on streaming on or after July 1, 2026.</p>
     <section id="recommendation-screen" class="recommendation-screen" aria-label="Recommendations" hidden>
       <div class="deck recommendation-deck">
         <p id="recommendation-position" class="sr-only" role="status"></p>
@@ -38,6 +38,7 @@
             <div id="recommendation-layers" aria-hidden="true"></div>
             <div id="recommendation-preview" class="recommendation-layer" aria-hidden="true" hidden>
               <img id="recommendation-preview-poster" alt="" draggable="false">
+              <h2 id="recommendation-preview-title"></h2>
               <div class="recommendation-caption">
                 <p id="recommendation-preview-description"></p>
                 <p id="recommendation-preview-director" class="recommendation-facts"></p>
@@ -74,18 +75,40 @@
         </div>
       </div>
     </section>
-    <section id="watchlist-screen" class="watchlist-screen" aria-label="Your movie lists" hidden>
-      <section id="watchlist-group" class="movie-list" aria-labelledby="watchlist-heading">
-        <h2 id="watchlist-heading" tabindex="-1">Your Watchlist</h2>
+    <section id="watchlist-screen" class="watchlist-screen" aria-labelledby="watchlist-heading" hidden>
+      <h2 id="watchlist-heading" tabindex="-1">Your Watchlist</h2>
+      <div class="watchlist-scroll" tabindex="0" role="region" aria-labelledby="watchlist-heading">
         <p id="watchlist-empty" hidden>No movies added to your watchlist.</p>
-        <ul id="watchlist-grid" class="watchlist-grid" hidden></ul>
-      </section>
-      <section id="loved-list-group" class="movie-list" aria-labelledby="loved-list-heading">
-        <h2 id="loved-list-heading">Loved It</h2>
-        <p id="loved-list-empty" hidden>No movies marked Loved It.</p>
-        <ul id="loved-list-grid" class="watchlist-grid" hidden></ul>
-      </section>
+        <ul id="watchlist-grid" class="watchlist-grid"></ul>
+        <button id="recommend-more" type="button"><span aria-hidden="true"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" focusable="false"><rect x="3" y="7" width="15" height="14" rx="2"/><path d="M7 3h12a2 2 0 0 1 2 2v12m-12-6 4 3-4 3z"/></svg></span> Recommend More Shows</button>
+      </div>
+      <nav id="movie-list-nav" class="deck-actions movie-list-nav" aria-label="Movie lists">
+        <button type="button" class="reaction watchlist" data-list="watchlist" aria-pressed="true"><span aria-hidden="true"><svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5v10m-5-5h10"/><path d="M16 6h8m-8 4h8m-8 4h8"/></svg></span> Watch List</button>
+        <button type="button" class="reaction like" data-list="like" aria-pressed="false"><span aria-hidden="true"><svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M7 15l-4.3-4.2A2.8 2.8 0 0 1 7 7.3a2.8 2.8 0 0 1 4.3 3.5Z" fill="currentColor" stroke="none"/><path d="M16 6h8m-8 4h8m-8 4h8"/></svg></span> Loved It List</button>
+        <button type="button" class="reaction pass" data-list="pass" aria-pressed="false"><span aria-hidden="true"><svg viewBox="0 0 26 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 8 8m0-8-8 8"/><path d="M16 6h8m-8 4h8m-8 4h8"/></svg></span> Not Interested List</button>
+      </nav>
     </section>
   </main>
+  <div id="watchlist-details" class="watchlist-details" role="dialog" aria-modal="true" tabindex="-1" aria-labelledby="watchlist-detail-title" aria-describedby="watchlist-detail-description" hidden>
+    <div class="watchlist-detail-panel">
+      <h2 id="watchlist-detail-title"></h2>
+      <p id="watchlist-detail-description"></p>
+      <p id="watchlist-detail-director" class="watchlist-detail-fact"></p>
+      <p id="watchlist-detail-ratings" class="watchlist-detail-fact"></p>
+      <p id="watchlist-detail-streaming" class="watchlist-detail-fact"></p>
+      <div class="deck-actions watchlist-detail-actions" aria-label="Move movie to another list">
+        <button type="button" class="reaction pass" data-reaction="pass">
+            <span aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <path d="m7 7 10 10M17 7 7 17" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg></span>
+            Not Interested
+          </button>
+        <button type="button" class="reaction watchlist" data-reaction="watchlist"><span aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+              <path d="M12 6v12M6 12h12" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+            </svg></span> Add to Watchlist</button>
+        <button type="button" class="reaction like" data-reaction="like"><span aria-hidden="true">♥</span>Loved It</button>
+      </div>
+    </div>
+  </div>
 </body>
 </html>

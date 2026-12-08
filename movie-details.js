@@ -1,4 +1,4 @@
-// Ratings and U.S. at-home availability snapshot, December 2, 2026.
+// Ratings and U.S. at-home availability snapshot, December 2, 2026. Second-deck additions checked December 7, 2026.
 // Streaming release dates are sourced from Rotten Tomatoes. Use null for an IMDb title with no rating yet.
 // Availability sources: Rotten Tomatoes Where to Watch, JustWatch US, and Fandango at Home.
 const movieDetails = {
@@ -30,7 +30,8 @@ const movieDetails = {
     "streamingDate": "2026-07-14",
     "atHomeProviders": [
       "HBO Max"
-    ]
+    ],
+    "theatricalReleaseDate": "2026-05-29"
   },
   "cold-storage-2026": {
     "year": 2026,
@@ -60,7 +61,8 @@ const movieDetails = {
     "streamingDate": "2026-07-21",
     "atHomeProviders": [
       "Peacock"
-    ]
+    ],
+    "theatricalReleaseDate": "2026-06-12"
   },
   "finding-emily": {
     "year": 2026,
@@ -75,7 +77,8 @@ const movieDetails = {
     "streamingDate": "2026-09-15",
     "atHomeProviders": [
       "Peacock"
-    ]
+    ],
+    "theatricalReleaseDate": "2026-08-28"
   },
   "forgotten-island": {
     "year": 2026,
@@ -90,7 +93,8 @@ const movieDetails = {
     "streamingDate": "2026-10-27",
     "atHomeProviders": [
       "Prime Video"
-    ]
+    ],
+    "theatricalReleaseDate": "2026-09-25"
   },
   "hoppers": {
     "year": 2026,
@@ -120,7 +124,8 @@ const movieDetails = {
     "streamingDate": "2026-11-06",
     "atHomeProviders": [
       "MUBI"
-    ]
+    ],
+    "theatricalReleaseDate": "2026-10-23"
   },
   "mercy-2026": {
     "year": 2026,
@@ -165,7 +170,8 @@ const movieDetails = {
     "streamingDate": "2026-08-11",
     "atHomeProviders": [
       "Peacock"
-    ]
+    ],
+    "theatricalReleaseDate": "2026-07-01"
   },
   "mother-mary": {
     "year": 2026,
@@ -275,7 +281,8 @@ const movieDetails = {
     "streamingDate": "2026-11-17",
     "atHomeProviders": [
       "Prime Video"
-    ]
+    ],
+    "theatricalReleaseDate": "2026-07-17"
   },
   "the-super-mario-galaxy-movie": {
     "year": 2026,
@@ -306,7 +313,8 @@ const movieDetails = {
     "streamingDate": "2026-10-20",
     "atHomeProviders": [
       "Prime Video"
-    ]
+    ],
+    "theatricalReleaseDate": "2026-09-18"
   },
   "wuthering-heights-2026": {
     "year": 2026,
@@ -337,6 +345,252 @@ const movieDetails = {
     "streamingDate": "2026-03-24",
     "atHomeProviders": [
       "Netflix"
+    ]
+  },
+  "avatar-fire-and-ash": {
+    "year": 2025,
+    "releaseDate": "2025-12-19",
+    "director": "James Cameron",
+    "imdbId": "tt1757678",
+    "imdb": "7.2",
+    "rtSlug": "avatar_fire_and_ash",
+    "rt": 65,
+    "description": "The Sully family faces a hostile Na’vi clan as conflict spreads across Pandora.",
+    "atHome": "Disney+ (subscription)",
+    "streamingDate": "2026-03-31",
+    "atHomeProviders": [
+      "Disney+"
+    ]
+  },
+  "hamnet": {
+    "year": 2025,
+    "releaseDate": "2025-08-29",
+    "director": "Chloé Zhao",
+    "imdbId": "tt14905854",
+    "imdb": "7.8",
+    "rtSlug": "hamnet",
+    "rt": 86,
+    "description": "Agnes and William Shakespeare face a family tragedy that finds its way into his work.",
+    "atHome": "Netflix (subscription)",
+    "streamingDate": "2026-02-03",
+    "atHomeProviders": [
+      "Netflix"
+    ]
+  },
+  "marty-supreme": {
+    "year": 2025,
+    "releaseDate": "2025-10-06",
+    "director": "Josh Safdie",
+    "imdbId": "tt32916440",
+    "imdb": "7.5",
+    "rtSlug": "marty_supreme",
+    "rt": 93,
+    "description": "A brash young table tennis player risks everything for a shot at international glory.",
+    "atHome": "HBO Max (subscription)",
+    "streamingDate": "2026-02-10",
+    "atHomeProviders": [
+      "HBO Max"
+    ]
+  },
+  "nirvanna-the-band-the-show-the-movie": {
+    "year": 2026,
+    "releaseDate": "2026-02-13",
+    "director": "Matt Johnson",
+    "imdbId": "tt35522483",
+    "imdb": "7.6",
+    "rtSlug": "nirvanna_the_band_the_show_the_movie",
+    "rt": 95,
+    "description": "Two friends with a long-running plan to get a gig stumble into a trip through time.",
+    "atHome": "Disney+, Hulu (subscription)",
+    "streamingDate": "2026-03-24",
+    "atHomeProviders": [
+      "Disney+",
+      "Hulu"
+    ]
+  },
+  "obsession-2025": {
+    "year": 2026,
+    "releaseDate": "2026-05-15",
+    "director": "Curry Barker",
+    "imdbId": "tt37287335",
+    "imdb": "7.8",
+    "rtSlug": "obsession_2025",
+    "rt": 93,
+    "description": "A young man makes a wish for his crush to love him and discovers the cost of getting it.",
+    "atHome": "Netflix (subscription)",
+    "streamingDate": "2026-06-30",
+    "atHomeProviders": [
+      "Netflix"
+    ]
+  },
+  "predator-badlands": {
+    "year": 2025,
+    "releaseDate": "2025-11-07",
+    "director": "Dan Trachtenberg",
+    "imdbId": "tt31227572",
+    "imdb": "7.2",
+    "rtSlug": "predator_badlands",
+    "rt": 86,
+    "description": "An outcast Predator teams up with an android on a planet where almost everything wants them dead.",
+    "atHome": "Disney+, Hulu (subscription)",
+    "streamingDate": "2026-01-06",
+    "atHomeProviders": [
+      "Disney+",
+      "Hulu"
+    ]
+  },
+  "pressure-2026": {
+    "year": 2026,
+    "releaseDate": "2026-05-29",
+    "director": "Anthony Maras",
+    "imdbId": "tt32547691",
+    "imdb": "7.3",
+    "rtSlug": "pressure_2026",
+    "rt": 89,
+    "description": "A meteorologist must forecast a brief break in the weather before the Allied D-Day landings.",
+    "atHome": "Netflix (subscription)",
+    "streamingDate": "2026-06-16",
+    "atHomeProviders": [
+      "Netflix"
+    ]
+  },
+  "rental-family": {
+    "year": 2025,
+    "releaseDate": "2025-11-21",
+    "director": "HIKARI",
+    "imdbId": "tt14142060",
+    "imdb": "7.5",
+    "rtSlug": "rental_family",
+    "rt": 87,
+    "description": "An American actor in Tokyo takes a job standing in for strangers’ family and friends.",
+    "atHome": "Disney+, Hulu (subscription)",
+    "streamingDate": "2026-01-13",
+    "atHomeProviders": [
+      "Disney+",
+      "Hulu"
+    ]
+  },
+  "song-sung-blue-2025": {
+    "year": 2025,
+    "releaseDate": "2025-10-26",
+    "director": "Craig Brewer",
+    "imdbId": "tt30343021",
+    "imdb": "7.3",
+    "rtSlug": "song_sung_blue_2025",
+    "rt": 77,
+    "description": "Two Milwaukee musicians fall in love while performing as a Neil Diamond tribute act.",
+    "atHome": "Netflix (subscription)",
+    "streamingDate": "2026-01-13",
+    "atHomeProviders": [
+      "Netflix"
+    ]
+  },
+  "the-housemaid-2025": {
+    "year": 2025,
+    "releaseDate": "2025-12-19",
+    "director": "Paul Feig",
+    "imdbId": "tt27543632",
+    "imdb": "6.7",
+    "rtSlug": "the_housemaid_2025",
+    "rt": 74,
+    "description": "A live-in housemaid discovers disturbing secrets inside the wealthy household that employs her.",
+    "atHome": "HBO Max (subscription)",
+    "streamingDate": "2026-02-03",
+    "atHomeProviders": [
+      "HBO Max"
+    ]
+  },
+  "the-invite": {
+    "year": 2026,
+    "releaseDate": "2026-01-24",
+    "director": "Olivia Wilde",
+    "imdbId": "tt14173636",
+    "imdb": "7.4",
+    "rtSlug": "the_invite",
+    "rt": 95,
+    "description": "An uneasy dinner with the upstairs neighbors forces a married couple to confront their own relationship.",
+    "atHome": "HBO Max (subscription)",
+    "streamingDate": "2026-08-11",
+    "atHomeProviders": [
+      "HBO Max"
+    ],
+    "theatricalReleaseDate": "2026-07-10"
+  },
+  "the-sheep-detectives": {
+    "year": 2026,
+    "releaseDate": "2026-05-08",
+    "director": "Kyle Balda",
+    "imdbId": "tt32565993",
+    "imdb": "7.3",
+    "rtSlug": "the_sheep_detectives",
+    "rt": 95,
+    "description": "A flock of sheep investigates its shepherd’s death using clues from the mysteries he used to read aloud.",
+    "atHome": "Prime Video (subscription)",
+    "streamingDate": "2026-06-24",
+    "atHomeProviders": [
+      "Prime Video"
+    ]
+  },
+  "tony-2026": {
+    "year": 2026,
+    "releaseDate": "2026-08-07",
+    "director": "Matt Johnson",
+    "imdbId": "tt33095251",
+    "imdb": "7.2",
+    "rtSlug": "tony_2026",
+    "rt": 93,
+    "description": "A young Anthony Bourdain discovers kitchen life during a summer in Provincetown.",
+    "atHome": "HBO Max (subscription)",
+    "streamingDate": "2026-09-15",
+    "atHomeProviders": [
+      "HBO Max"
+    ],
+    "theatricalReleaseDate": "2026-08-21"
+  },
+  "toy-story-5": {
+    "year": 2026,
+    "releaseDate": "2026-06-19",
+    "director": "Andrew Stanton",
+    "imdbId": "tt29355505",
+    "imdb": "7.3",
+    "rtSlug": "toy_story_5",
+    "rt": 92,
+    "description": "Woody, Buzz, and the toys face a new rival for Bonnie’s attention: a smart tablet.",
+    "atHome": "Disney+ (subscription)",
+    "streamingDate": "2026-08-18",
+    "atHomeProviders": [
+      "Disney+"
+    ],
+    "theatricalReleaseDate": "2026-06-19"
+  },
+  "tuner": {
+    "year": 2026,
+    "releaseDate": "2026-05-22",
+    "director": "Daniel Roher",
+    "imdbId": "tt33296751",
+    "imdb": "7.2",
+    "rtSlug": "tuner",
+    "rt": 94,
+    "description": "A piano tuner with a remarkable ear is drawn into crime when he learns he can crack safes.",
+    "atHome": "Paramount+ (subscription)",
+    "streamingDate": "2026-06-23",
+    "atHomeProviders": [
+      "Paramount+"
+    ]
+  },
+  "zootopia-2": {
+    "year": 2025,
+    "releaseDate": "2025-11-26",
+    "director": "Jared Bush, Byron Howard",
+    "imdbId": "tt26443597",
+    "imdb": "7.3",
+    "rtSlug": "zootopia_2",
+    "rt": 92,
+    "description": "Judy Hopps and Nick Wilde follow a reptile suspect into unfamiliar parts of Zootopia.",
+    "atHome": "Disney+ (subscription)",
+    "streamingDate": "2026-01-27",
+    "atHomeProviders": [
+      "Disney+"
     ]
   }
 };
@@ -667,5 +921,240 @@ const recommendationCatalog = [
       "animation",
       "comedy"
     ]
+  },
+  {
+    "id": "avatar-fire-and-ash",
+    "title": "Avatar: Fire and Ash",
+    "poster": "avatar-fire-and-ash-still.jpg",
+    "preferences": [
+      "excited",
+      "emotional",
+      "dune",
+      "nature",
+      "relationships",
+      "back-to-the-future",
+      "dark-knight",
+      "fellowship"
+    ],
+    "moreOnly": true
+  },
+  {
+    "id": "hamnet",
+    "title": "Hamnet",
+    "poster": "hamnet-still.jpg",
+    "preferences": [
+      "emotional",
+      "curious",
+      "hamilton",
+      "whiplash",
+      "relationships",
+      "drama",
+      "romance"
+    ],
+    "moreOnly": true
+  },
+  {
+    "id": "marty-supreme",
+    "title": "Marty Supreme",
+    "poster": "marty-supreme-still.jpg",
+    "preferences": [
+      "excited",
+      "curious",
+      "sports",
+      "ambition",
+      "hamilton",
+      "knives-out",
+      "comedy",
+      "drama"
+    ],
+    "moreOnly": true
+  },
+  {
+    "id": "nirvanna-the-band-the-show-the-movie",
+    "title": "Nirvanna the Band the Show the Movie",
+    "poster": "nirvanna-the-band-the-show-the-movie-still.jpg",
+    "preferences": [
+      "happy",
+      "relaxed",
+      "whiplash",
+      "ambition",
+      "comedy"
+    ],
+    "moreOnly": true
+  },
+  {
+    "id": "obsession-2025",
+    "title": "Obsession",
+    "poster": "obsession-2025-still.jpg",
+    "preferences": [
+      "excited",
+      "curious",
+      "relationships",
+      "horror",
+      "knives-out"
+    ],
+    "moreOnly": true
+  },
+  {
+    "id": "predator-badlands",
+    "title": "Predator: Badlands",
+    "poster": "predator-badlands-still.jpg",
+    "preferences": [
+      "excited",
+      "curious",
+      "dune",
+      "nature",
+      "relationships",
+      "back-to-the-future",
+      "dark-knight",
+      "drama",
+      "knives-out"
+    ],
+    "moreOnly": true
+  },
+  {
+    "id": "pressure-2026",
+    "title": "Pressure",
+    "poster": "pressure-2026-still.jpg",
+    "preferences": [
+      "excited",
+      "curious",
+      "hamilton",
+      "interstellar",
+      "ambition",
+      "drama"
+    ],
+    "moreOnly": true
+  },
+  {
+    "id": "rental-family",
+    "title": "Rental Family",
+    "poster": "rental-family-still.jpg",
+    "preferences": [
+      "emotional",
+      "relaxed",
+      "happy",
+      "relationships",
+      "ambition",
+      "comedy",
+      "drama"
+    ],
+    "moreOnly": true
+  },
+  {
+    "id": "song-sung-blue-2025",
+    "title": "Song Sung Blue",
+    "poster": "song-sung-blue-2025-still.jpg",
+    "preferences": [
+      "happy",
+      "emotional",
+      "whiplash",
+      "relationships",
+      "ambition",
+      "drama"
+    ],
+    "moreOnly": true
+  },
+  {
+    "id": "the-housemaid-2025",
+    "title": "The Housemaid",
+    "poster": "the-housemaid-2025-still.jpg",
+    "preferences": [
+      "excited",
+      "curious",
+      "justice",
+      "relationships",
+      "knives-out",
+      "drama"
+    ],
+    "moreOnly": true
+  },
+  {
+    "id": "the-invite",
+    "title": "The Invite",
+    "poster": "the-invite-still.jpg",
+    "preferences": [
+      "happy",
+      "curious",
+      "emotional",
+      "relationships",
+      "comedy",
+      "drama",
+      "romance"
+    ],
+    "moreOnly": true
+  },
+  {
+    "id": "the-sheep-detectives",
+    "title": "The Sheep Detectives",
+    "poster": "the-sheep-detectives-still.jpg",
+    "preferences": [
+      "happy",
+      "relaxed",
+      "curious",
+      "nature",
+      "justice",
+      "comedy",
+      "knives-out",
+      "dark-knight"
+    ],
+    "moreOnly": true
+  },
+  {
+    "id": "tony-2026",
+    "title": "Tony",
+    "poster": "tony-2026-still.jpg",
+    "preferences": [
+      "curious",
+      "relaxed",
+      "ambition",
+      "relationships",
+      "drama"
+    ],
+    "moreOnly": true
+  },
+  {
+    "id": "toy-story-5",
+    "title": "Toy Story 5",
+    "poster": "toy-story-5-still.jpg",
+    "preferences": [
+      "happy",
+      "emotional",
+      "truman-show",
+      "relationships",
+      "comedy",
+      "animation"
+    ],
+    "moreOnly": true
+  },
+  {
+    "id": "tuner",
+    "title": "Tuner",
+    "poster": "tuner-still.jpg",
+    "preferences": [
+      "excited",
+      "curious",
+      "whiplash",
+      "justice",
+      "ambition",
+      "knives-out",
+      "drama",
+      "romance"
+    ],
+    "moreOnly": true
+  },
+  {
+    "id": "zootopia-2",
+    "title": "Zootopia 2",
+    "poster": "zootopia-2-still.jpg",
+    "preferences": [
+      "happy",
+      "excited",
+      "justice",
+      "relationships",
+      "comedy",
+      "animation"
+    ],
+    "moreOnly": true
   }
 ];
